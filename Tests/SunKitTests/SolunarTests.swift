@@ -389,39 +389,25 @@ struct SolunarTests {
     }
     
     struct AzimuthTests {
-        let interval = DateInterval(
-            start: "2026-03-11T07:00:00Z".toDate()!,
-            end:   "2026-03-12T07:00:00Z".toDate()!
-        )
+        let testData: [TestSolunarData]
 
-        @Test
-        func galacticCenterAzimuths() throws {
-            let events = Solunar.getEvents(interval: interval, coordinates: Constant.puyallup, events: [.galacticCenterRise, .galacticCenterApex, .galacticCenterSet])
-            try #require(events.count == 3)
-            #expect(events[0].azimuthAngleInDegrees.rounded() == 134)
-            #expect(events[1].azimuthAngleInDegrees.rounded() == 180)
-            #expect(events[2].azimuthAngleInDegrees.rounded() == 225)
+        internal init() {
+            testData = TestSolunarData.load()
         }
 
         @Test
-        func moonAzimuths() throws {
-            let events = Solunar.getEvents(interval: interval, coordinates: Constant.puyallup, events: [.moonrise, .moonApex, .moonset])
-            try #require(events.count == 3)
-            #expect(events[0].azimuthAngleInDegrees.rounded() == 134)
-            #expect(events[1].azimuthAngleInDegrees.rounded() == 180)
-            #expect(events[2].azimuthAngleInDegrees.rounded() == 225)
-        }
-        
-        @Test
-        func galacticCenterAzimuthsBendOR() throws {
-            let interval = DateInterval(
-                start: "2026-07-02T07:00:00Z".toDate()!,
-                end:   "2026-07-03T07:00:00Z".toDate()!
-            )
-            let events = Solunar.getEvents(interval: interval, coordinates: Constant.bend, events: [.galacticCenterRise, .galacticCenterApex])
-            try #require(events.count == 2)
-            #expect(events[0].azimuthAngleInDegrees.rounded() == 180)   // apex  2026-07-02T07:08Z
-            #expect(events[1].azimuthAngleInDegrees.rounded() == 131)   // rise  2026-07-03T03:11Z
+        func azimuths() throws {
+            for testLocation in testData {
+                let interval = DateInterval(start: testLocation.start, end: testLocation.end)
+                let events = Solunar.getEvents(interval: interval, coordinates: testLocation.locationDescriptor.coordinate, events: SolunarEventKind.allCases)
+                #expect (events.count == testLocation.events.count)
+                for event in events {
+                    let testEvent = try #require (testLocation.events.first { $0.kind == event.kind && $0.date == event.date })
+                    #expect (event.kind == testEvent.kind, "\(testEvent.kind) in \(testLocation.locationDescriptor.name)")
+                    #expect (event.date == testEvent.date, "\(testEvent.kind) in \(testLocation.locationDescriptor.name), interval \(interval)")
+                    #expect (event.azimuthAngleInDegrees == testEvent.azimuthAngleInDegrees, "\(testEvent.kind) in \(testLocation.locationDescriptor.name), interval \(interval)")
+                }
+            }
         }
     }
 
@@ -465,7 +451,7 @@ struct SolunarTests {
             #expect(events[1].kind == .sunset)
             #expect(events[1].date == "2026-03-12T02:08:00Z".toDate())
             #expect(events[2].kind == .sunset)
-            #expect(events[2].date == "2026-03-13T02:09:00Z".toDate())
+            #expect(events[2].date == "2026-03-13T02:10:00Z".toDate())
         }
 
         @Test
@@ -502,7 +488,7 @@ struct SolunarTests {
             #expect(events[4].azimuthAngleInDegrees.rounded() == 93)
 
             #expect(events[5].kind == .sunset)
-            #expect(events[5].date == "2026-03-13T02:09:00Z".toDate())
+            #expect(events[5].date == "2026-03-13T02:10:00Z".toDate())
             #expect(events[5].azimuthAngleInDegrees.rounded() == 266)
         }
 

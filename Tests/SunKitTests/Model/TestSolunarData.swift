@@ -4,14 +4,16 @@ import CoreLocation
 @testable import SunKit
 
 final class TestSolunarData: Codable, Sendable {
-    internal init(locationDescriptor: LocationDescriptor, date: Date, events: [SolunarEvent]) {
+    internal init(locationDescriptor: LocationDescriptor, start: Date, end: Date, events: [SolunarEvent]) {
         self.locationDescriptor = locationDescriptor
-        self.date = date
+        self.start = start
+        self.end = end
         self.events = events
     }
 
     let locationDescriptor: LocationDescriptor
-    let date: Date
+    let start: Date
+    let end: Date
     let events: [SolunarEvent]
 }
 

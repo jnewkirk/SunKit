@@ -13,7 +13,7 @@ let package = Package(
             targets: ["SunKit"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/jnewkirk/SwiftAA", from: "2.4.0")
+        .package(url: "https://github.com/jnewkirk/SwiftAA", branch: "utc-to-tt-fix")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -25,7 +25,7 @@ let package = Package(
         .testTarget(
             name: "SunKitTests",
             dependencies: ["SunKit", "SwiftAA"],
-            resources: [.copy("TestData/testSolarData.json"), .copy("TestData/testSolunarData.json"), .copy("TestData/testLunarData.json"), .copy("TestData/locationDescriptors.json")]
+            resources: [.copy("TestData/testSolunarData.json"), .copy("TestData/locationDescriptors.json")]
         ),
     ]
 )

@@ -16,7 +16,7 @@ struct TestDataGenerator {
             let endDate = startDate.add(days: 1)
             let solunarEvents = Solunar.getEvents(interval: DateInterval(start: startDate, end: endDate), coordinates: locationDescriptor.coordinate, events: SolunarEventKind.allCases)
 
-            newData.append(solunarEvents.testSolunarData(date, locationDescriptor))
+            newData.append(solunarEvents.testSolunarData(startDate, endDate, locationDescriptor))
         }
 
         TestSolunarData.save(newData)
@@ -24,7 +24,7 @@ struct TestDataGenerator {
 }
 
 extension Array where Element == SolunarEvent {
-    func testSolunarData(_ date: Date, _ locationDescriptor: LocationDescriptor) -> TestSolunarData {
-        return TestSolunarData(locationDescriptor: locationDescriptor, date: date, events: self)
+    func testSolunarData(_ start: Date, _ end: Date, _ locationDescriptor: LocationDescriptor) -> TestSolunarData {
+        return TestSolunarData(locationDescriptor: locationDescriptor, start: start, end: end, events: self)
     }
 }
