@@ -11,7 +11,7 @@ struct SolarCalculator : SolunarCalculator {
     let riseSet: RiseTransitSetState
     var degrees: Degree { Degree(angle.converted(to: .degrees).value) }
 
-    public func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
+    func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
         let intervalJulianDay = JulianDay(interval.start)
         return computeRiseSet(julianDay: intervalJulianDay, interval: interval, coordinates: coordinates)
     }

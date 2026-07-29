@@ -19,7 +19,7 @@ public enum LunarPhase: String, CaseIterable, Sendable, Codable {
     /// - New Moon & Full Moon: within ±2% of synodic month from exact moment
     /// - First Quarter & Third Quarter: within ±5% of synodic month from exact moment
     /// - Otherwise: waxing/waning crescent or gibbous based on position in cycle
-    public static func current(julianDay: JulianDay) -> LunarPhase {
+    internal static func current(julianDay: JulianDay) -> LunarPhase {
         // The synodic month (Moon cycle) is 29.53058867 days
         let synodicMonth = 29.53058867
 

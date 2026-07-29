@@ -6,8 +6,12 @@ public struct SolunarEvent : Codable, Sendable {
     public let date: Date
     public let kind: SolunarEventKind
     public let azimuthAngleInDegrees: Double
-    
-    public init(_ date: Date, _ kind: SolunarEventKind, _ coordinates: GeographicCoordinates) {
+
+    public init(_ date: Date, _ kind: SolunarEventKind, _ coordinates: CLLocationCoordinate2D) {
+        self.init(date, kind, GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude)))
+    }
+
+    internal init(_ date: Date, _ kind: SolunarEventKind, _ coordinates: GeographicCoordinates) {
         self.date = date
         self.kind = kind
 

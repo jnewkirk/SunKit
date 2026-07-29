@@ -8,7 +8,7 @@ struct LunarCalculator : SolunarCalculator {
     
     let kind: SolunarEventKind
 
-    public func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
+    func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
         switch kind {
         case .moonrise:
             return Self.moonRiseAndSet(interval: interval, coordinates: coordinates).rise
