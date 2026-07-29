@@ -577,6 +577,38 @@ struct SolunarTests {
             #expect(events.isEmpty)
         }
     }
+
+    struct SolunarEventKindTests {
+        @Test
+        func definingAltitude() throws {
+            #expect(SolunarEventKind.astronomicalDawnEnd.definingAltitude == -12.0)
+            #expect(SolunarEventKind.astronomicalDawnStart.definingAltitude == -18.0)
+            #expect(SolunarEventKind.astronomicalDuskEnd.definingAltitude == -18.0)
+            #expect(SolunarEventKind.astronomicalDuskStart.definingAltitude == -12.0)
+            #expect(SolunarEventKind.blueHourDawnEnd.definingAltitude == -4.0)
+            #expect(SolunarEventKind.blueHourDawnStart.definingAltitude == -6.0)
+            #expect(SolunarEventKind.blueHourDuskEnd.definingAltitude == -6.0)
+            #expect(SolunarEventKind.blueHourDuskStart.definingAltitude == -4.0)
+            #expect(SolunarEventKind.civilDawnEnd.definingAltitude == -0.833)
+            #expect(SolunarEventKind.civilDawnStart.definingAltitude == -6.0)
+            #expect(SolunarEventKind.civilDuskEnd.definingAltitude == -6.0)
+            #expect(SolunarEventKind.civilDuskStart.definingAltitude == -0.833)
+            #expect(SolunarEventKind.galacticCenterRise.definingAltitude == -0.5667)
+            #expect(SolunarEventKind.galacticCenterSet.definingAltitude == -0.5667)
+            #expect(SolunarEventKind.goldenHourDawnEnd.definingAltitude == 6.0)
+            #expect(SolunarEventKind.goldenHourDawnStart.definingAltitude == -4.0)
+            #expect(SolunarEventKind.goldenHourDuskEnd.definingAltitude == -4.0)
+            #expect(SolunarEventKind.goldenHourDuskStart.definingAltitude == 6.0)
+            #expect(SolunarEventKind.moonrise.definingAltitude == 0.125)
+            #expect(SolunarEventKind.moonset.definingAltitude == 0.125)
+            #expect(SolunarEventKind.nauticalDawnEnd.definingAltitude == -6.0)
+            #expect(SolunarEventKind.nauticalDawnStart.definingAltitude == -12.0)
+            #expect(SolunarEventKind.nauticalDuskEnd.definingAltitude == -12.0)
+            #expect(SolunarEventKind.nauticalDuskStart.definingAltitude == -6.0)
+            #expect(SolunarEventKind.sunrise.definingAltitude == -0.833)
+            #expect(SolunarEventKind.sunset.definingAltitude == -0.833)
+        }
+    }
 }
 
 extension Date {

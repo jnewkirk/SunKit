@@ -60,6 +60,41 @@ public enum SolunarEventKind: Int, Codable, Sendable, CaseIterable {
     fullMoon = 2800,
 
     lastQuarter = 2900
+
+    public var definingAltitude: Double? {
+        switch self {
+        case .astronomicalDawnStart:
+            return SolarCalculator.astronomicalDawn.angle.value
+        case .astronomicalDawnEnd, .nauticalDawnStart:
+            return SolarCalculator.nauticalDawn.angle.value
+        case .nauticalDawnEnd, .civilDawnStart, .blueHourDawnStart:
+            return SolarCalculator.civilDawn.angle.value
+        case .blueHourDawnEnd, .goldenHourDawnStart:
+            return SolarCalculator.blueHourEndDawn.angle.value
+        case .civilDawnEnd, .sunrise:
+            return SolarCalculator.sunrise.angle.value
+        case .goldenHourDawnEnd:
+            return SolarCalculator.goldenHourEndDawn.angle.value
+        case .goldenHourDuskStart:
+            return SolarCalculator.goldenHourStartDusk.angle.value
+        case .sunset, .civilDuskStart:
+            return SolarCalculator.sunset.angle.value
+        case .goldenHourDuskEnd, .blueHourDuskStart:
+            return SolarCalculator.blueHourStartDusk.angle.value
+        case .civilDuskEnd, .blueHourDuskEnd, .nauticalDuskStart:
+            return SolarCalculator.civilDusk.angle.value
+        case .nauticalDuskEnd, .astronomicalDuskStart:
+            return SolarCalculator.nauticalDusk.angle.value
+        case .astronomicalDuskEnd:
+            return SolarCalculator.astronomicalDusk.angle.value
+        case .moonrise, .moonset:
+            return LunarCalculator.moonDefiningAltitude
+        case .galacticCenterRise, .galacticCenterSet:
+            return LunarCalculator.galacticCenterDefiningAltitude
+        default:
+            return nil
+        }
+    }
 }
 
 extension SolunarEventKind {

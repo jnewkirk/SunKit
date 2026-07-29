@@ -5,8 +5,11 @@ struct LunarCalculator : SolunarCalculator {
     internal init(_ kind: SolunarEventKind) {
         self.kind = kind
     }
-    
+
     let kind: SolunarEventKind
+
+    static let galacticCenterDefiningAltitude = -0.5667
+    static let moonDefiningAltitude = Moon.apparentRiseSetAltitude.value
 
     func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
         switch kind {
