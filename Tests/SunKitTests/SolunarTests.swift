@@ -223,6 +223,28 @@ struct SolunarTests {
                 }
             }
         }
+
+        @Test
+        func sunAzimuthAndAltitude() throws {
+            for testLocation in testData {
+                if let start = testLocation.events.first(.solarNoon) {
+                    let solunarStatus = Solunar.current(date: start.date, coordinates: testLocation.locationDescriptor.coordinate)
+                    #expect (solunarStatus.sunAltitudeInDegrees == start.altitudeInDegrees)
+                    #expect (solunarStatus.sunAzimuthAngleInDegrees == start.azimuthAngleInDegrees)
+                }
+            }
+        }
+
+        @Test
+        func moonAzimuthAndAltitude() throws {
+            for testLocation in testData {
+                if let start = testLocation.events.first(.moonApex) {
+                    let solunarStatus = Solunar.current(date: start.date, coordinates: testLocation.locationDescriptor.coordinate)
+                    #expect (solunarStatus.moonAltitudeInDegrees == start.altitudeInDegrees)
+                    #expect (solunarStatus.moonAzimuthAngleInDegrees == start.azimuthAngleInDegrees)
+                }
+            }
+        }
     }
 
     struct MoonStateTests {

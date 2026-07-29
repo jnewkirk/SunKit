@@ -42,8 +42,12 @@ public struct Solunar {
             moonIllumination: moonIllumination,
             moonPhase: lunarPhase,
             moonState: moonState,
+            moonAzimuthAngleInDegrees: moonHorizontalCoordinates.northBasedAzimuth.value,
+            moonAltitudeInDegrees: moonAltitude,
             solarState: SolarState.from(altitude: sunAltitude),
-            galacticCenterState: galacticCenterState
+            galacticCenterState: galacticCenterState,
+            sunAzimuthAngleInDegrees: sunHorizontalCoordinates.northBasedAzimuth.value,
+            sunAltitudeInDegrees: sunAltitude
         )
     }
     
