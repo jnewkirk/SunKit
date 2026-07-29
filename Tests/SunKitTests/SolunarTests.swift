@@ -666,6 +666,35 @@ struct SolunarTests {
             #expect(nextSunrise.kind == .sunset)
             #expect(nextSunrise.date == "2026-08-25T21:54:00Z".toDate()!)
         }
+
+        private static func day(_ start: String) -> DateInterval {
+            let date = start.toDate()!
+            return DateInterval(start: date, end: date.add(days: 1))
+        }
+
+        @Test
+        func sunCanCrossAltitudeScreensPolarNight() throws {
+            let sunriseAltitude = SolunarEventKind.sunrise.definingAltitude!
+            let latitude = Constant.longyearbyen.latitude
+
+            // Continuous night: no crossing possible, screen must reject
+            #expect(!Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2025-12-25T00:00:00Z")))
+
+            // Continuous day: no crossing possible either
+            #expect(!Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-05-25T00:00:00Z")))
+
+            // The known first-sunrise and first-sunset days must pass the screen
+            // (a false negative here would make nextSunrise/nextSunset skip the event)
+            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-02-16T00:00:00Z")))
+            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-08-25T00:00:00Z")))
+
+            // An ordinary mid-latitude location passes year-round
+            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 47.6, interval: Self.day("2025-12-25T00:00:00Z")))
+            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 47.6, interval: Self.day("2026-06-21T00:00:00Z")))
+
+            // Degenerate geometry at the exact pole fails open (returns true)
+            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 90.0, interval: Self.day("2025-12-25T00:00:00Z")))
+        }
     }
 }
 
