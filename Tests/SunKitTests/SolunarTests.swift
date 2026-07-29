@@ -493,6 +493,25 @@ struct SolunarTests {
         }
 
         @Test
+        func solarNoonWithAltitude() throws {
+            let interval = DateInterval(
+                start: "2026-07-29T07:00:00Z".toDate()!,
+                end: "2026-07-30T07:00:00Z".toDate()!
+            )
+            let events = Solunar.getEvents(
+                interval: interval,
+                coordinates: Constant.puyallup,
+                events: [.solarNoon]
+            )
+
+            try #require(events.count == 1)
+            #expect(events[0].kind == .solarNoon)
+            #expect(events[0].date == "2026-07-29T20:14:00Z".toDate())
+            #expect(events[0].azimuthAngleInDegrees.rounded(toIncrement: 0.01) == 179.24)
+            #expect(events[0].altitudeInDegrees.rounded(toIncrement: 0.01) == 61.49)
+        }
+
+        @Test
         func oneDay() throws {
             let date = try #require("2026-03-11T07:00:00Z".toDate())
             let interval = DateInterval(start: date, duration: 24 * 60 * 60)

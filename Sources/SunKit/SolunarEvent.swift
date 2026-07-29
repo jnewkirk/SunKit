@@ -6,6 +6,7 @@ public struct SolunarEvent : Codable, Sendable {
     public let date: Date
     public let kind: SolunarEventKind
     public let azimuthAngleInDegrees: Double
+    public let altitudeInDegrees: Double
 
     public init(_ date: Date, _ kind: SolunarEventKind, _ coordinates: CLLocationCoordinate2D) {
         self.init(date, kind, GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude)))
@@ -36,5 +37,6 @@ public struct SolunarEvent : Codable, Sendable {
         )
 
         self.azimuthAngleInDegrees = horizontalCoordinates.northBasedAzimuth.value
+        self.altitudeInDegrees = horizontalCoordinates.altitude.value
     }
 }
