@@ -106,4 +106,28 @@ public struct Solunar {
             return interval.inDateInterval(dates: [riseSetYesterday.setTime?.date, riseSetToday.setTime?.date, riseSetTomorrow.setTime?.date])?.toNearestMinute()
         }
     }
+
+    public static func nextSunrise(date: Date, coordinates: CLLocationCoordinate2D) -> SolunarEvent {
+        var current = date
+
+        while (true) {
+            let events = getEvents(interval: DateInterval(start: current, end: current.add(days: 1)), coordinates: coordinates, events: [.sunrise])
+            if (events.count == 1) {
+                return events[0]
+            }
+            current = current.add(days: 1)
+        }
+    }
+
+    public static func nextSunset(date: Date, coordinates: CLLocationCoordinate2D) -> SolunarEvent {
+        var current = date
+
+        while (true) {
+            let events = getEvents(interval: DateInterval(start: current, end: current.add(days: 1)), coordinates: coordinates, events: [.sunset])
+            if (events.count == 1) {
+                return events[0]
+            }
+            current = current.add(days: 1)
+        }
+    }
 }

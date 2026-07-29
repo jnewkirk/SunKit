@@ -631,6 +631,42 @@ struct SolunarTests {
             #expect(SolunarEventKind.sunset.definingAltitude == -0.833)
         }
     }
+
+    struct nextSunriseSunsetTests {
+        @Test
+        func continuousNightNextSunrise() throws {
+            let date = "2025-12-25T00:00:00Z".toDate()!
+            let events = Solunar.getEvents(interval: DateInterval(start: date, end: date.add(days: 1)), coordinates: Constant.longyearbyen, events: SolunarEventKind.solarEvents)
+
+            // Validate that we have no sunrise or sunset, and that the altitude is below the horizon
+            try #require(events.count(.sunrise) == 0)
+            try #require(events.count(.sunset) == 0)
+            let current = Solunar.current(date: date, coordinates: Constant.longyearbyen)
+            try #require(current.sunAltitudeInDegrees < SolunarEventKind.sunrise.definingAltitude!)
+
+            // Acquire the next sunrise
+            let nextSunrise = Solunar.nextSunrise(date: date, coordinates: Constant.longyearbyen)
+            #expect(nextSunrise.kind == .sunrise)
+            #expect(nextSunrise.date == "2026-02-16T10:13:00Z".toDate()!)
+        }
+
+        @Test
+        func continuousDayNextSunset() throws {
+            let date = "2026-05-25T00:00:00Z".toDate()!
+            let events = Solunar.getEvents(interval: DateInterval(start: date, end: date.add(days: 1)), coordinates: Constant.longyearbyen, events: SolunarEventKind.solarEvents)
+
+            // Validate that we have no sunrise or sunset, and that the altitude is above the horizon
+            try #require(events.count(.sunrise) == 0)
+            try #require(events.count(.sunset) == 0)
+            let current = Solunar.current(date: date, coordinates: Constant.longyearbyen)
+            try #require(current.sunAltitudeInDegrees > SolunarEventKind.sunrise.definingAltitude!)
+
+            // Acquire the next sunrise
+            let nextSunrise = Solunar.nextSunset(date: date, coordinates: Constant.longyearbyen)
+            #expect(nextSunrise.kind == .sunset)
+            #expect(nextSunrise.date == "2026-08-25T21:54:00Z".toDate()!)
+        }
+    }
 }
 
 extension Date {
@@ -640,6 +676,10 @@ extension Date {
 }
 
 extension Array where Element == SolunarEvent {
+    func count(_ kind: SolunarEventKind) -> Int {
+        count { $0.kind == kind }
+    }
+
     func first(_ kind: SolunarEventKind) -> SolunarEvent? {
         first { $0.kind == kind }
     }
