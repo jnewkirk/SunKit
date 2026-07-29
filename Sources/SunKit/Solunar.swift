@@ -89,24 +89,6 @@ public struct Solunar {
         }
     }
 
-    private static func computeRiseSet(riseSet: RiseTransitSetState, degree: Degree, interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
-        let intervalJulianDay = JulianDay(interval.start)
-
-        return computeRiseSet(riseSet: riseSet, julianDay: intervalJulianDay, interval: interval, coordinates: coordinates, degree: degree)
-    }
-
-    private static func computeRiseSet(riseSet: RiseTransitSetState, julianDay: JulianDay, interval: DateInterval, coordinates: GeographicCoordinates, degree: Degree) -> Date? {
-        let riseSetYesterday = Earth(julianDay: julianDay - 1).twilights(forSunAltitude: degree, coordinates: coordinates)
-        let riseSetToday = Earth(julianDay: julianDay).twilights(forSunAltitude: degree, coordinates: coordinates)
-        let riseSetTomorrow = Earth(julianDay: julianDay + 1).twilights(forSunAltitude: degree, coordinates: coordinates)
-
-        if riseSet == .rise {
-            return interval.inDateInterval(dates: [riseSetYesterday.riseTime?.date, riseSetToday.riseTime?.date, riseSetTomorrow.riseTime?.date])?.toNearestMinute()
-        } else {
-            return interval.inDateInterval(dates: [riseSetYesterday.setTime?.date, riseSetToday.setTime?.date, riseSetTomorrow.setTime?.date])?.toNearestMinute()
-        }
-    }
-
     public static func nextSunrise(date: Date, coordinates: CLLocationCoordinate2D) -> SolunarEvent {
         nextSolarEvent(.sunrise, date: date, coordinates: coordinates)
     }
