@@ -1,12 +1,12 @@
 {
-  "originHash" : "e47418cb96692b125857c8b73ad765574a824378e314481e073fd91b4bf33ab4",
+  "originHash" : "9b2d31a3bef5e3c194347a0d715c5fd49531622556ca6160600d1dcaf5da2f34",
   "pins" : [
     {
       "identity" : "swiftaa",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jnewkirk/SwiftAA",
       "state" : {
-        "branch" : "utc-to-tt-fix",
+        "branch" : "2.4.1",
         "revision" : "cc5644c2b879fb7dcd2c0577d4728bcff3943fe2"
       }
     }

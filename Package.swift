@@ -13,7 +13,7 @@ let package = Package(
             targets: ["SunKit"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/jnewkirk/SwiftAA", branch: "utc-to-tt-fix")
+        .package(url: "https://github.com/jnewkirk/SwiftAA", branch: "2.4.1")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
