@@ -11,23 +11,16 @@ struct SolarCalculator : SolunarCalculator {
     let riseSet: RiseTransitSetState
     var degrees: Degree { Degree(angle.converted(to: .degrees).value) }
 
-    func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
-        let intervalJulianDay = JulianDay(interval.start)
-        return computeRiseSet(julianDay: intervalJulianDay, interval: interval, coordinates: coordinates)
-    }
-
-    private func computeRiseSet(julianDay: JulianDay, interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
-        let riseSetYesterday = Earth(julianDay: julianDay - 1).twilights(forSunAltitude: degrees, coordinates: coordinates)
-        let riseSetToday = Earth(julianDay: julianDay).twilights(forSunAltitude: degrees, coordinates: coordinates)
-        let riseSetTomorrow = Earth(julianDay: julianDay + 1).twilights(forSunAltitude: degrees, coordinates: coordinates)
-
+    func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> [Date] {
         switch riseSet {
         case .rise:
-            return interval.inDateInterval(dates: [riseSetYesterday.riseTime?.date, riseSetToday.riseTime?.date, riseSetTomorrow.riseTime?.date])?.toNearestMinute()
-        case .transit:
-            return interval.inDateInterval(dates: [riseSetYesterday.transitTime?.date, riseSetToday.transitTime?.date, riseSetTomorrow.transitTime?.date])?.toNearestMinute()
+            return CrossingFinder.crossingDates(of: .sun, direction: .rising, altitude: degrees.value,
+                                                in: interval, for: coordinates)
         case .set:
-            return interval.inDateInterval(dates: [riseSetYesterday.setTime?.date, riseSetToday.setTime?.date, riseSetTomorrow.setTime?.date])?.toNearestMinute()
+            return CrossingFinder.crossingDates(of: .sun, direction: .setting, altitude: degrees.value,
+                                                in: interval, for: coordinates)
+        case .transit:
+            return CrossingFinder.transitDates(of: .sun, in: interval, for: coordinates)
         }
     }
 }

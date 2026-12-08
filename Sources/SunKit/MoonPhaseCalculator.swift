@@ -13,14 +13,22 @@ struct MoonPhaseCalculator : SolunarCalculator {
     public static let fullMoon: MoonPhaseCalculator = MoonPhaseCalculator(.fullMoon)
     public static let lastQuarter: MoonPhaseCalculator = MoonPhaseCalculator(.lastQuarter)
 
-    func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
-        let searchMoon = Moon(julianDay: JulianDay(interval.start))
-        let end = JulianDay(interval.end)
-        let next = searchMoon.time(of: moonPhase, mean: false)
-        if next < end {
-            return next.date.toNearestMinute()
+    func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> [Date] {
+        var dates: [Date] = []
+        // A phase up to half a minute before the start can round into the interval.
+        var searchStart = interval.start.addingTimeInterval(-30)
+        while searchStart < interval.end {
+            let date = Moon(julianDay: JulianDay(searchStart)).time(of: moonPhase, mean: false).date
+            let minute = date.toNearestMinute()
+            if minute >= interval.end {
+                break
+            }
+            if minute >= interval.start {
+                dates.append(minute)
+            }
+            searchStart = date.addingTimeInterval(5 * 60)
         }
-        return nil
+        return dates
     }
 
     var moonPhase: MoonPhase {

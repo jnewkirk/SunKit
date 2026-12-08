@@ -19,4 +19,5 @@ struct Constant {
     static let longyearbyenTimeZone = TimeZone(identifier: "Arctic/Longyearbyen")!
     static let mountainTimeZone = TimeZone(identifier: "America/Denver")!
     static let alaskaTimeZone = TimeZone(identifier: "America/Anchorage")
+    static let kathmanduTimeZone = TimeZone(identifier: "Asia/Kathmandu")!
 }

@@ -51,6 +51,11 @@ public struct Solunar {
         )
     }
 
+    /// Every event of the given kinds in `interval`, sorted by date.
+    ///
+    /// Dates are rounded to the minute, and an event is returned when its rounded date satisfies
+    /// `interval.start <= date < interval.end`. Windows that meet end to start therefore return
+    /// each event exactly once, from the window whose start is at or before it.
     public static func getEvents(interval: DateInterval,
                                  coordinates: CLLocationCoordinate2D,
                                  events: [SolunarEventKind]) -> [SolunarEvent] {
@@ -74,18 +79,8 @@ public struct Solunar {
                           results: inout [SolunarEvent]) {
         guard let calculator = event.calculator() else { return }
 
-        var currentInterval = interval
-        while true {
-            if let date = calculator.calculate(interval: currentInterval, coordinates: coordinates) {
-                results.append(SolunarEvent(date, event, coordinates))
-                let newStart = date.add(minutes: 5)
-                if newStart > currentInterval.end {
-                    break
-                }
-                currentInterval = DateInterval(start: newStart, end: currentInterval.end)
-            } else {
-                break
-            }
+        for date in calculator.calculate(interval: interval, coordinates: coordinates) {
+            results.append(SolunarEvent(date, event, coordinates))
         }
     }
 

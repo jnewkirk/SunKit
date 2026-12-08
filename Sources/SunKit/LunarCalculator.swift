@@ -11,96 +11,29 @@ struct LunarCalculator : SolunarCalculator {
     static let galacticCenterDefiningAltitude = -0.5667
     static let moonDefiningAltitude = Moon.apparentRiseSetAltitude.value
 
-    func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> Date? {
+    func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> [Date] {
         switch kind {
         case .moonrise:
-            return Self.moonRiseAndSet(interval: interval, coordinates: coordinates).rise
+            return CrossingFinder.crossingDates(of: .moon, direction: .rising,
+                                                altitude: Self.moonDefiningAltitude, in: interval, for: coordinates)
         case .moonApex:
-            return Self.moonRiseAndSet(interval: interval, coordinates: coordinates).transit
+            return CrossingFinder.transitDates(of: .moon, in: interval, for: coordinates)
         case .moonset:
-            return Self.moonRiseAndSet(interval: interval, coordinates: coordinates).set
+            return CrossingFinder.crossingDates(of: .moon, direction: .setting,
+                                                altitude: Self.moonDefiningAltitude, in: interval, for: coordinates)
         case .galacticCenterRise:
-            return Self.galacticCenterRiseSet(interval: interval, coordinates: coordinates).rise
+            return CrossingFinder.crossingDates(of: .galacticCenter, direction: .rising,
+                                                altitude: Self.galacticCenterDefiningAltitude, in: interval, for: coordinates)
         case .galacticCenterApex:
-            return Self.galacticCenterRiseSet(interval: interval, coordinates: coordinates).transit
+            return CrossingFinder.transitDates(of: .galacticCenter,
+                                               minimumAltitude: Self.galacticCenterDefiningAltitude,
+                                               in: interval, for: coordinates)
         case .galacticCenterSet:
-            return Self.galacticCenterRiseSet(interval: interval, coordinates: coordinates).set
+            return CrossingFinder.crossingDates(of: .galacticCenter, direction: .setting,
+                                                altitude: Self.galacticCenterDefiningAltitude, in: interval, for: coordinates)
         default:
-            return nil
+            return []
         }
-    }
-
-    static func galacticCenterRiseSet(interval: DateInterval, coordinates: GeographicCoordinates) -> RiseTransitSet {
-        let julianDay = JulianDay(interval.start).midnight
-
-        let galacticCenter = Constant.precessedGalacticCenter(on: julianDay)
-
-        // Standard altitude for stars and planets
-        let apparentRiseSetAltitude = Degree(-0.5667)  // -34 arcminutes
-
-        // Calculate for yesterday, today, and tomorrow
-        // Since Sagittarius A* is a fixed star, coordinates don't change
-        let riseSetYesterday = riseTransitSet(
-            forJulianDay: julianDay - 1,
-            equCoords1: galacticCenter,
-            equCoords2: galacticCenter,
-            equCoords3: galacticCenter,
-            geoCoords: coordinates,
-            apparentRiseSetAltitude: apparentRiseSetAltitude
-        )
-
-        let riseSetToday = riseTransitSet(
-            forJulianDay: julianDay,
-            equCoords1: galacticCenter,
-            equCoords2: galacticCenter,
-            equCoords3: galacticCenter,
-            geoCoords: coordinates,
-            apparentRiseSetAltitude: apparentRiseSetAltitude
-        )
-
-        let riseSetTomorrow = riseTransitSet(
-            forJulianDay: julianDay + 1,
-            equCoords1: galacticCenter,
-            equCoords2: galacticCenter,
-            equCoords3: galacticCenter,
-            geoCoords: coordinates,
-            apparentRiseSetAltitude: apparentRiseSetAltitude
-        )
-
-        // Find which date falls within the interval
-        let rise = interval.inDateInterval(dates: [
-            riseSetYesterday.isRiseValid ? riseSetYesterday.riseTime.date : nil,
-            riseSetToday.isRiseValid ? riseSetToday.riseTime.date : nil,
-            riseSetTomorrow.isRiseValid ? riseSetTomorrow.riseTime.date : nil
-        ])
-        let transit = interval.inDateInterval(dates: [
-            riseSetYesterday.isTransitAboveHorizon ? riseSetYesterday.transitTime.date : nil,
-            riseSetToday.isTransitAboveHorizon ? riseSetToday.transitTime.date : nil,
-            riseSetTomorrow.isTransitAboveHorizon ? riseSetTomorrow.transitTime.date : nil
-        ])
-        let set = interval.inDateInterval(dates: [
-            riseSetYesterday.isSetValid ? riseSetYesterday.setTime.date : nil,
-            riseSetToday.isSetValid ? riseSetToday.setTime.date : nil,
-            riseSetTomorrow.isSetValid ? riseSetTomorrow.setTime.date : nil
-        ])
-
-        return RiseTransitSet(rise: rise?.toNearestMinute(), transit: transit?.toNearestMinute(), set: set?.toNearestMinute())
-    }
-
-    private static func moonRiseAndSet(interval: DateInterval, coordinates: GeographicCoordinates) -> RiseTransitSet {
-        let julianDay = JulianDay(interval.start)
-
-        let moonToday = Moon(julianDay: julianDay)
-
-        let riseSetYesterday = Moon(julianDay: julianDay - 1).riseTransitSetTimes(for: coordinates)
-        let riseSetToday = moonToday.riseTransitSetTimes(for: coordinates)
-        let riseSetTomorrow = Moon(julianDay: julianDay + 1).riseTransitSetTimes(for: coordinates)
-
-        let rise = interval.inDateInterval(dates: [riseSetYesterday.riseTime?.date, riseSetToday.riseTime?.date, riseSetTomorrow.riseTime?.date])
-        let transit = interval.inDateInterval(dates: [riseSetYesterday.transitTime?.date, riseSetToday.transitTime?.date, riseSetTomorrow.transitTime?.date])
-        let set = interval.inDateInterval(dates: [riseSetYesterday.setTime?.date, riseSetToday.setTime?.date, riseSetTomorrow.setTime?.date])
-
-        return RiseTransitSet(rise: rise?.toNearestMinute(), transit: transit?.toNearestMinute(), set: set?.toNearestMinute())
     }
 }
 

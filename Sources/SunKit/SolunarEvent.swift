@@ -1,6 +1,6 @@
 import CoreLocation
 import Foundation
-@preconcurrency import SwiftAA
+import SwiftAA
 
 public struct SolunarEvent : Codable, Sendable {
     public let date: Date
