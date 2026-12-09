@@ -106,12 +106,13 @@ Other changes since 3.x:
 
 ## Accuracy
 
-The tests compare SunKit with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/):
+The tests compare SunKit with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) at ten places on eight days of 2026. The places are Bend, Fairbanks, Honolulu, New York, Longyearbyen, Reykjavik, Singapore, Sydney, Queenstown and Torres del Paine:
 
-- Sun events at Bend, Longyearbyen and Sydney on the equinoxes and solstices of 2026 are within 31 seconds of the JPL time, which is the rounding to the minute. 223 of 226 fall on the same minute.
-- The Moon's altitude and azimuth at Bend are within 0.05° of the JPL values.
+- All 2,041 Sun, Moon and galactic center events are within 48 seconds of the reference time, and 1,998 are within 30 seconds, which is the rounding to the minute.
+- Sun and Moon times come from JPL's positions. Galactic center times come from JPL's sidereal time and the point's fixed coordinates.
+- At each of those events the body's altitude is within 0.013° of the reference, and its azimuth within 0.014° measured across the sky.
 
-`Scripts/sun_reference.py` regenerates the Sun reference file.
+`Scripts/jpl_reference.py` regenerates the reference file. The Regenerate JPL Reference scheme runs it from Xcode.
 
 ## Dependencies
 

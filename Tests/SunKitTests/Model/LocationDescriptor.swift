@@ -1,7 +1,7 @@
 import Foundation
 import CoreLocation
 
-struct LocationDescriptor: Codable {
+struct LocationDescriptor: Codable, Sendable {
     let name: String
     let latitude: Double
     let longitude: Double

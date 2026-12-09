@@ -1,5 +1,4 @@
 import Foundation
-import CoreLocation
 import Testing
 @testable import SunKit
 

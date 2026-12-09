@@ -5,10 +5,10 @@ import Testing
 
 struct SolunarTests {
     struct MagicHour {
-        var testData: [TestSolunarData] = []
+        var testData: [LocationDay] = []
 
         internal init() {
-            testData = TestSolunarData.load()
+            testData = LocationDay.all
         }
 
         @Test
@@ -105,10 +105,10 @@ struct SolunarTests {
     }
 
     struct SolarStateTests {
-        var testData: [TestSolunarData] = []
+        var testData: [LocationDay] = []
 
         internal init() {
-            testData = TestSolunarData.load()
+            testData = LocationDay.all
         }
 
         func solarState(_ start: Date?, _ end: Date?, _ coordinates: CLLocationCoordinate2D) -> SolarState? {
@@ -250,10 +250,10 @@ struct SolunarTests {
     }
 
     struct MoonStateTests {
-        let testData: [TestSolunarData]
+        let testData: [LocationDay]
 
         internal init() {
-            testData = TestSolunarData.load()
+            testData = LocationDay.all
         }
 
         @Test
@@ -284,10 +284,10 @@ struct SolunarTests {
     }
 
     struct GalacticCenterStateTests {
-        let testData: [TestSolunarData]
+        let testData: [LocationDay]
 
         internal init() {
-            testData = TestSolunarData.load()
+            testData = LocationDay.all
         }
 
         @Test
@@ -396,29 +396,6 @@ struct SolunarTests {
         }
     }
     
-    struct AzimuthTests {
-        let testData: [TestSolunarData]
-
-        internal init() {
-            testData = TestSolunarData.load()
-        }
-
-        @Test
-        func azimuths() throws {
-            for testLocation in testData {
-                let interval = DateInterval(start: testLocation.start, end: testLocation.end)
-                let events = Solunar.events(of: SolunarEventKind.allCases, in: interval, coordinates: testLocation.locationDescriptor.coordinate)
-                #expect (events.count == testLocation.events.count)
-                for event in events {
-                    let testEvent = try #require (testLocation.events.first { $0.kind == event.kind && $0.date == event.date })
-                    #expect (event.kind == testEvent.kind, "\(testEvent.kind) in \(testLocation.locationDescriptor.name)")
-                    #expect (event.date == testEvent.date, "\(testEvent.kind) in \(testLocation.locationDescriptor.name), interval \(interval)")
-                    #expect (event.azimuthAngleInDegrees == testEvent.azimuthAngleInDegrees, "\(testEvent.kind) in \(testLocation.locationDescriptor.name), interval \(interval)")
-                }
-            }
-        }
-    }
-
     struct GetEvents {
         @Test
         func sunrises() throws {
@@ -648,10 +625,10 @@ struct SolunarTests {
     }
 
     struct continuityTests {
-        let testData: [TestSolunarData]
+        let testData: [LocationDay]
 
         internal init() {
-            testData = TestSolunarData.load()
+            testData = LocationDay.all
         }
 
         @Test
@@ -688,13 +665,13 @@ struct SolunarTests {
         }
     }
     struct propertyTests {
-        let testData: [TestSolunarData]
+        let testData: [LocationDay]
 
         internal init() {
-            testData = TestSolunarData.load()
+            testData = LocationDay.all
         }
 
-        var cities: [TestSolunarData] {
+        var cities: [LocationDay] {
             [
                 testData.first(where: { $0.locationDescriptor.name == "Denver"})!,
                 testData.first(where: { $0.locationDescriptor.name == "New York"})!,
@@ -706,11 +683,11 @@ struct SolunarTests {
             ]
         }
 
-        func year(_ city: TestSolunarData) -> DateInterval {
+        func year(_ city: LocationDay) -> DateInterval {
             DateInterval(start: city.start, duration: 365 * 86400)
         }
 
-        func days(_ city: TestSolunarData) -> [DateInterval] {
+        func days(_ city: LocationDay) -> [DateInterval] {
             var windows: [DateInterval] = []
             for day in 0..<365 {
                 windows.append(DateInterval(start: city.start.addingTimeInterval(Double(day) * 86400), duration: 86400))
