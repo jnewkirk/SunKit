@@ -19,9 +19,39 @@ extension CelestialBody {
         }
     }
 
-    func horizontalCoordinates(at date: Date, for location: GeographicCoordinates) -> HorizontalCoordinates {
+    func parallax(at julianDay: JulianDay) -> Double {
+        switch self {
+        case .moon:
+            return Moon(julianDay: julianDay).horizontalParallax.value
+        case .sun, .galacticCenter:
+            return 0
+        }
+    }
+
+    static func observedAltitude(_ altitude: Double, parallax: Double) -> Double {
+        altitude - parallax * cos(altitude * .pi / 180)
+    }
+
+    func position(at date: Date, for location: GeographicCoordinates) -> CelestialPosition {
         let julianDay = JulianDay(date)
-        return equatorialCoordinates(at: julianDay).makeHorizontalCoordinates(for: location, at: julianDay)
+        let horizontal = equatorialCoordinates(at: julianDay).makeHorizontalCoordinates(for: location, at: julianDay)
+        return CelestialPosition(azimuthAngleInDegrees: horizontal.northBasedAzimuth.value,
+                                 altitudeInDegrees: Self.observedAltitude(horizontal.altitude.value, parallax: parallax(at: julianDay)))
+    }
+
+    var horizonAltitude: Double {
+        switch self {
+        case .sun:
+            return SolarCalculator.official.value
+        case .moon:
+            return LunarCalculator.moonDefiningAltitude
+        case .galacticCenter:
+            return LunarCalculator.galacticCenterDefiningAltitude
+        }
+    }
+
+    func horizonState(at altitude: Double) -> HorizonState {
+        altitude > horizonAltitude ? .risen : .set
     }
 
     var hourAngleRate: Double {
@@ -48,7 +78,7 @@ public struct Crossing: Hashable, Sendable {
 
 final class Ephemeris {
     private let body: CelestialBody
-    private var nodes: [Int: (rightAscension: Double, declination: Double)] = [:]
+    private var nodes: [Int: (rightAscension: Double, declination: Double, parallax: Double)] = [:]
     private var precessedByDay: [Int: EquatorialCoordinates] = [:]
 
     init(body: CelestialBody) {
@@ -81,6 +111,17 @@ final class Ephemeris {
         return EquatorialCoordinates(alpha: Hour(rightAscension / 15), delta: Degree(declination))
     }
 
+    func parallax(at date: Date) -> Double {
+        guard body == .moon else { return 0 }
+
+        let hours = date.timeIntervalSinceReferenceDate / 3600
+        let index = Int(hours.rounded(.down))
+        let fraction = hours - Double(index)
+        let before = node(index)
+        let after = node(index + 1)
+        return before.parallax + (after.parallax - before.parallax) * fraction
+    }
+
     private func precessedGalacticCenter(at date: Date) -> EquatorialCoordinates {
         let day = Int((date.timeIntervalSinceReferenceDate / 86_400).rounded(.down))
         if let cached = precessedByDay[day] {
@@ -92,13 +133,14 @@ final class Ephemeris {
         return coordinates
     }
 
-    private func node(_ index: Int) -> (rightAscension: Double, declination: Double) {
+    private func node(_ index: Int) -> (rightAscension: Double, declination: Double, parallax: Double) {
         if let cached = nodes[index] {
             return cached
         }
         let date = Date(timeIntervalSinceReferenceDate: Double(index) * 3600)
-        let coordinates = body.equatorialCoordinates(at: JulianDay(date))
-        let node = (rightAscension: coordinates.alpha.value * 15, declination: coordinates.delta.value)
+        let julianDay = JulianDay(date)
+        let coordinates = body.equatorialCoordinates(at: julianDay)
+        let node = (rightAscension: coordinates.alpha.value * 15, declination: coordinates.delta.value, parallax: body.parallax(at: julianDay))
         nodes[index] = node
         return node
     }
@@ -154,7 +196,7 @@ enum CrossingFinder {
         var dates: [Date] = []
         for date in transits(ephemeris, body: body, in: widened(interval), for: location) {
             if let minimumAltitude,
-               body.horizontalCoordinates(at: date, for: location).altitude.value < minimumAltitude {
+               body.position(at: date, for: location).altitudeInDegrees < minimumAltitude {
                 continue
             }
             let minute = roundedMinute(date, value)
@@ -180,7 +222,7 @@ enum CrossingFinder {
     }
 
     private static func maximumRate(latitude: Double) -> Double {
-        (15.05 * abs(cos(latitude * .pi / 180)) + 0.6) / 3600
+        1.02 * (15.05 * abs(cos(latitude * .pi / 180)) + 0.6) / 3600
     }
 
     private static func height(_ ephemeris: Ephemeris,
@@ -189,7 +231,7 @@ enum CrossingFinder {
                                above altitude: Double) -> Double {
         let horizontal = ephemeris.equatorialCoordinates(at: date)
             .makeHorizontalCoordinates(for: location, at: JulianDay(date))
-        return horizontal.altitude.value - altitude
+        return CelestialBody.observedAltitude(horizontal.altitude.value, parallax: ephemeris.parallax(at: date)) - altitude
     }
 
     private static func hourAngle(_ ephemeris: Ephemeris,

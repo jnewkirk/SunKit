@@ -14,6 +14,11 @@ struct MoonPhaseCalculator : SolunarCalculator {
     public static let lastQuarter: MoonPhaseCalculator = MoonPhaseCalculator(.lastQuarter)
 
     func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> [Date] {
+        Self.dates(of: kind, in: interval)
+    }
+
+    static func dates(of kind: SolunarEventKind, in interval: DateInterval) -> [Date] {
+        let moonPhase = moonPhase(for: kind)
         var dates: [Date] = []
         var searchStart = interval.start.addingTimeInterval(-30)
         while searchStart < interval.end {
@@ -30,7 +35,7 @@ struct MoonPhaseCalculator : SolunarCalculator {
         return dates
     }
 
-    var moonPhase: MoonPhase {
+    static func moonPhase(for kind: SolunarEventKind) -> MoonPhase {
         switch kind {
         case .newMoon:
             return .newMoon

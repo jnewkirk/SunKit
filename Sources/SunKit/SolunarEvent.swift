@@ -20,37 +20,26 @@ public struct SolunarEvent : Codable, Sendable {
         self.init(date: date, kind: kind, coordinates: GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude)))
     }
 
-    @available(*, deprecated, renamed: "init(date:kind:coordinates:)")
-    public init(_ date: Date, _ kind: SolunarEventKind, _ coordinates: CLLocationCoordinate2D) {
-        self.init(date: date, kind: kind, coordinates: coordinates)
-    }
-
     internal init(date: Date, kind: SolunarEventKind, coordinates: GeographicCoordinates) {
         self.date = date
         self.kind = kind
 
-        let julianDay = JulianDay(self.date)
-
-        let equatorialCoordinates: EquatorialCoordinates
+        let body: CelestialBody
         switch kind {
-        case .moonrise, .moonApex, .moonset,
+        case .moonrise, .moonTransit, .moonset,
              .newMoon, .firstQuarter, .fullMoon, .lastQuarter:
-            equatorialCoordinates = Moon(julianDay: julianDay).equatorialCoordinates
+            body = .moon
 
-        case .galacticCenterRise, .galacticCenterApex, .galacticCenterSet:
-            equatorialCoordinates = Constant.precessedGalacticCenter(on: julianDay)
+        case .galacticCenterRise, .galacticCenterTransit, .galacticCenterSet:
+            body = .galacticCenter
 
         default:
-            equatorialCoordinates = Sun(julianDay: julianDay).equatorialCoordinates
+            body = .sun
         }
 
-        let horizontalCoordinates = equatorialCoordinates.makeHorizontalCoordinates(
-            for: coordinates,
-            at: julianDay
-        )
-
-        self.azimuthAngleInDegrees = horizontalCoordinates.northBasedAzimuth.value
-        self.altitudeInDegrees = horizontalCoordinates.altitude.value
+        let position = body.position(at: date, for: coordinates)
+        self.azimuthAngleInDegrees = position.azimuthAngleInDegrees
+        self.altitudeInDegrees = position.altitudeInDegrees
     }
 }
 

@@ -8,7 +8,7 @@ struct CrossingTests {
     let tenDegrees = Measurement(value: 10, unit: UnitAngle.degrees)
 
     func galacticCenterAltitude(at date: Date, coordinates: CLLocationCoordinate2D) -> Double {
-        SolunarEvent(date: date, kind: .galacticCenterApex, coordinates: coordinates).altitudeInDegrees
+        SolunarEvent(date: date, kind: .galacticCenterTransit, coordinates: coordinates).altitudeInDegrees
     }
 
     func expected(_ rising: SolunarEventKind, _ setting: SolunarEventKind, coordinates: CLLocationCoordinate2D) -> [Crossing] {

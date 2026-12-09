@@ -7,45 +7,20 @@ public struct Solunar {
         let geoCoordinates = GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude))
         let julianDay = JulianDay(date)
 
-        let sun = Sun(julianDay: julianDay)
-        let sunEquatorialCoordinates = sun.equatorialCoordinates
-        let sunHorizontalCoordinates = sunEquatorialCoordinates.makeHorizontalCoordinates(
-            for: geoCoordinates,
-            at: julianDay
-        )
-        let sunAltitude = sunHorizontalCoordinates.altitude.value
-
-        let moon = Moon(julianDay: julianDay)
-        let moonEquatorialCoordinates = moon.equatorialCoordinates
-        let moonHorizontalCoordinates = moonEquatorialCoordinates.makeHorizontalCoordinates(
-            for: geoCoordinates,
-            at: julianDay
-        )
-        let moonAltitude = moonHorizontalCoordinates.altitude.value
-        let moonState: LunarState = moonAltitude > 0 ? .risen : .set
-
-        let galacticCenterEquatorialCoordinates = Constant.precessedGalacticCenter(on: julianDay)
-        let galacticCenterHorizontalCoordinates = galacticCenterEquatorialCoordinates.makeHorizontalCoordinates(
-            for: geoCoordinates,
-            at: julianDay
-        )
-        let galacticCenterAltitude = galacticCenterHorizontalCoordinates.altitude.value
-        let galacticCenterState: LunarState = galacticCenterAltitude > -0.5667 ? .risen : .set
-
-        let moonIllumination = moon.illuminatedFraction()
-        let lunarPhase = LunarPhase.current(julianDay: julianDay)
+        let sun = CelestialBody.sun.position(at: date, for: geoCoordinates)
+        let moon = CelestialBody.moon.position(at: date, for: geoCoordinates)
+        let galacticCenter = CelestialBody.galacticCenter.position(at: date, for: geoCoordinates)
 
         return SolunarStatus(
-            magicHour: MagicHour.from(altitude: sunAltitude),
-            moonIllumination: moonIllumination,
-            moonPhase: lunarPhase,
-            moonState: moonState,
-            moonAzimuthAngleInDegrees: moonHorizontalCoordinates.northBasedAzimuth.value,
-            moonAltitudeInDegrees: moonAltitude,
-            solarState: SolarState.from(altitude: sunAltitude),
-            galacticCenterState: galacticCenterState,
-            sunAzimuthAngleInDegrees: sunHorizontalCoordinates.northBasedAzimuth.value,
-            sunAltitudeInDegrees: sunAltitude
+            magicHour: MagicHour.from(altitude: sun.altitudeInDegrees),
+            moonIllumination: Moon(julianDay: julianDay).illuminatedFraction(),
+            moonState: CelestialBody.moon.horizonState(at: moon.altitudeInDegrees),
+            moonAzimuthAngleInDegrees: moon.azimuthAngleInDegrees,
+            moonAltitudeInDegrees: moon.altitudeInDegrees,
+            solarState: SolarState.from(altitude: sun.altitudeInDegrees),
+            galacticCenterState: CelestialBody.galacticCenter.horizonState(at: galacticCenter.altitudeInDegrees),
+            sunAzimuthAngleInDegrees: sun.azimuthAngleInDegrees,
+            sunAltitudeInDegrees: sun.altitudeInDegrees
         )
     }
 
@@ -98,6 +73,96 @@ public struct Solunar {
         return nil
     }
 
+    public static func nights(from date: Date,
+                              coordinates: CLLocationCoordinate2D,
+                              count: Int,
+                              within days: Int = 400) -> [DateInterval] {
+        intervals(opening: .sunset, closing: .sunrise, from: date, coordinates: coordinates, count: count, within: days)
+    }
+
+    public static func darkness(from date: Date,
+                                coordinates: CLLocationCoordinate2D,
+                                count: Int,
+                                within days: Int = 400) -> [DateInterval] {
+        intervals(opening: .astronomicalDuskEnd, closing: .astronomicalDawnStart, from: date, coordinates: coordinates, count: count, within: days)
+    }
+
+    public static func intervals(opening: SolunarEventKind,
+                                 closing: SolunarEventKind,
+                                 from date: Date,
+                                 coordinates: CLLocationCoordinate2D,
+                                 count: Int,
+                                 within days: Int = 400) -> [DateInterval] {
+        guard count > 0, days > 0 else { return [] }
+
+        let secondsPerDay: TimeInterval = 86400
+        let limit = Double(days) * secondsPerDay
+        var span = min(Double(count + 1) * secondsPerDay, limit)
+
+        while true {
+            let window = DateInterval(start: date, duration: span)
+            var found: [DateInterval] = []
+            for interval in intervals(opening: opening, closing: closing, in: window, coordinates: coordinates) where interval.end > date {
+                found.append(interval)
+            }
+            if found.count >= count || span >= limit {
+                return Array(found.prefix(count))
+            }
+            span = min(span * 2, limit)
+        }
+    }
+
+    public static func intervals(opening: SolunarEventKind,
+                                 closing: SolunarEventKind,
+                                 in interval: DateInterval,
+                                 coordinates: CLLocationCoordinate2D) -> [DateInterval] {
+        guard opening != closing else { return [] }
+
+        let kinds = [opening, closing]
+        var pendingOpen: Date?
+        if let previous = previousEvent(of: kinds, before: interval.start, coordinates: coordinates), previous.kind == opening {
+            pendingOpen = previous.date
+        }
+
+        var results: [DateInterval] = []
+        for event in getEvents(interval: interval, coordinates: coordinates, events: kinds) {
+            if event.kind == opening {
+                pendingOpen = event.date
+            } else if let start = pendingOpen {
+                results.append(DateInterval(start: start, end: event.date))
+                pendingOpen = nil
+            }
+        }
+
+        if let start = pendingOpen,
+           let next = nextEvent(of: kinds, from: interval.end, coordinates: coordinates),
+           next.kind == closing {
+            results.append(DateInterval(start: start, end: next.date))
+        }
+        return results
+    }
+
+    static func previousEvent(of kinds: [SolunarEventKind],
+                              before date: Date,
+                              coordinates: CLLocationCoordinate2D,
+                              within days: Int = 400) -> SolunarEvent? {
+        let secondsPerDay: TimeInterval = 86400
+        let limit = date.addingTimeInterval(-Double(days) * secondsPerDay)
+        var end = date
+        var length = secondsPerDay
+
+        while end > limit {
+            let start = max(end.addingTimeInterval(-length), limit)
+            let events = getEvents(interval: DateInterval(start: start, end: end), coordinates: coordinates, events: kinds)
+            if let event = events.last {
+                return event
+            }
+            end = start
+            length *= 2
+        }
+        return nil
+    }
+
     public static func crossings(of body: CelestialBody,
                                  altitude: Measurement<UnitAngle>,
                                  in interval: DateInterval,
@@ -109,54 +174,21 @@ public struct Solunar {
                                         for: geoCoordinates)
     }
 
-    public static func nextSunrise(date: Date, coordinates: CLLocationCoordinate2D) -> SolunarEvent {
-        nextSolarEvent(.sunrise, date: date, coordinates: coordinates)
+    public static func position(of body: CelestialBody,
+                                at date: Date,
+                                coordinates: CLLocationCoordinate2D) -> CelestialPosition {
+        let geoCoordinates = GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude))
+        return body.position(at: date, for: geoCoordinates)
     }
 
-    public static func nextSunset(date: Date, coordinates: CLLocationCoordinate2D) -> SolunarEvent {
-        nextSolarEvent(.sunset, date: date, coordinates: coordinates)
-    }
+    public static func visibility(of body: CelestialBody,
+                                  on day: DateInterval,
+                                  coordinates: CLLocationCoordinate2D) -> Visibility {
+        let geoCoordinates = GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude))
+        let crossings = CrossingFinder.crossings(of: body, altitude: body.horizonAltitude, in: day, for: geoCoordinates)
+        guard crossings.isEmpty else { return .crossesHorizon }
 
-    private static func nextSolarEvent(_ kind: SolunarEventKind, date: Date, coordinates: CLLocationCoordinate2D) -> SolunarEvent {
-        let definingAltitude = kind.definingAltitude
-        var current = date
-
-        while true {
-            let interval = DateInterval(start: current, end: current.add(days: 1))
-
-            let crossingPossible: Bool
-            if let definingAltitude {
-                crossingPossible = sunCanCrossAltitude(definingAltitude, latitude: coordinates.latitude, interval: interval)
-            } else {
-                crossingPossible = true
-            }
-
-            if crossingPossible {
-                let events = getEvents(interval: interval, coordinates: coordinates, events: [kind])
-                if let event = events.first {
-                    return event
-                }
-            }
-
-            current = current.add(days: 1)
-        }
-    }
-
-    static func sunCanCrossAltitude(_ altitude: Double, latitude: Double, interval: DateInterval) -> Bool {
-        let margin = 0.05
-        let phi = latitude * .pi / 180
-        let sinAltitude = sin(altitude * .pi / 180)
-
-        func canCross(at date: Date) -> Bool {
-            let declination = Sun(julianDay: JulianDay(date)).equatorialCoordinates.delta.value * .pi / 180
-            let denominator = cos(phi) * cos(declination)
-            guard abs(denominator) > 1e-9 else {
-                return true
-            }
-            let cosH = (sinAltitude - sin(phi) * sin(declination)) / denominator
-            return abs(cosH) <= 1 + margin
-        }
-
-        return canCross(at: interval.start) || canCross(at: interval.end)
+        let altitude = body.position(at: day.start, for: geoCoordinates).altitudeInDegrees
+        return body.horizonState(at: altitude) == .risen ? .alwaysUp : .alwaysDown
     }
 }

@@ -240,7 +240,7 @@ struct SolunarTests {
         @Test
         func moonAzimuthAndAltitude() throws {
             for testLocation in testData {
-                if let start = testLocation.events.first(.moonApex) {
+                if let start = testLocation.events.first(.moonTransit) {
                     let solunarStatus = Solunar.current(date: start.date, coordinates: testLocation.locationDescriptor.coordinate)
                     #expect (solunarStatus.moonAltitudeInDegrees == start.altitudeInDegrees)
                     #expect (solunarStatus.moonAzimuthAngleInDegrees == start.azimuthAngleInDegrees)
@@ -320,81 +320,65 @@ struct SolunarTests {
     struct MoonPhase {
         @Test
         func full() {
-            let solunarStatus = Solunar.current(
-                date: "2026-04-02T00:11:00Z".toDate()!,
-                coordinates: Constant.puyallup
-            )
-            #expect(.full == solunarStatus.moonPhase)
+            let date = "2026-04-02T00:11:00Z".toDate()!
+            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            #expect(.full == LunarPhase.current(at: date, on: date.utcDay))
             #expect(100 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
 
         @Test
         func new() {
-            let solunarStatus = Solunar.current(
-                date: "2026-03-19T01:23:00Z".toDate()!,
-                coordinates: Constant.puyallup
-            )
-            #expect(.new == solunarStatus.moonPhase)
+            let date = "2026-03-19T01:23:00Z".toDate()!
+            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            #expect(.new == LunarPhase.current(at: date, on: date.utcDay))
             #expect(0 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
 
         @Test
         func firstQuarter() {
-            let solunarStatus = Solunar.current(
-                date: "2026-03-25T19:17:00Z".toDate()!,
-                coordinates: Constant.puyallup
-            )
-            #expect(.firstQuarter == solunarStatus.moonPhase)
+            let date = "2026-03-25T19:17:00Z".toDate()!
+            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            #expect(.firstQuarter == LunarPhase.current(at: date, on: date.utcDay))
             #expect(50 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
 
         @Test
         func lastQuarter() {
-            let solunarStatus = Solunar.current(
-                date: "2026-03-11T09:38:00Z".toDate()!,
-                coordinates: Constant.puyallup
-            )
-            #expect(.lastQuarter == solunarStatus.moonPhase)
+            let date = "2026-03-11T09:38:00Z".toDate()!
+            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            #expect(.lastQuarter == LunarPhase.current(at: date, on: date.utcDay))
             #expect(50 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
 
         @Test
         func waxingGibbous() {
-            let solunarStatus = Solunar.current(
-                date: "2026-02-27T21:10:00Z".toDate()!,
-                coordinates: Constant.puyallup
-            )
-            #expect(.waxingGibbous == solunarStatus.moonPhase)
+            let date = "2026-02-27T21:10:00Z".toDate()!
+            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            #expect(.waxingGibbous == LunarPhase.current(at: date, on: date.utcDay))
             #expect(85 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
 
         @Test
         func waningGibbous() {
-            let solunarStatus = Solunar.current(
-                date: "2026-03-04T21:10:00Z".toDate()!,
-                coordinates: Constant.puyallup
-            )
-            #expect(.waningGibbous == solunarStatus.moonPhase)
+            let date = "2026-03-04T21:10:00Z".toDate()!
+            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            #expect(.waningGibbous == LunarPhase.current(at: date, on: date.utcDay))
             #expect(98 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
 
         @Test
         func waningCrescent() {
-            let solunarStatus = Solunar.current(
-                date: "2026-03-12T21:10:00Z".toDate()!,
-                coordinates: Constant.puyallup
-            )
-            #expect(.waningCrescent == solunarStatus.moonPhase)
+            let date = "2026-03-12T21:10:00Z".toDate()!
+            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            #expect(.waningCrescent == LunarPhase.current(at: date, on: date.utcDay))
             #expect(36 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
 
         @Test
         func waxingCrescent() {
-            let solunarStatus = Solunar.current(
-                date: "2026-03-20T21:10:00Z".toDate()!,
-                coordinates: Constant.puyallup
-            )
-            #expect(.waxingCrescent == solunarStatus.moonPhase)
+            let date = "2026-03-20T21:10:00Z".toDate()!
+            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            #expect(.waxingCrescent == LunarPhase.current(at: date, on: date.utcDay))
             #expect(4 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
 
@@ -542,12 +526,13 @@ struct SolunarTests {
             let coordinates = Constant.puyallup
             var eventKinds = SolunarEventKind.solarEvents
             eventKinds.append(contentsOf: SolunarEventKind.lunarEvents)
+            eventKinds.append(contentsOf: SolunarEventKind.galacticEvents)
 
             let solunarEvents = Solunar.getEvents(interval: interval, coordinates: coordinates, events: eventKinds)
 
             try #require(solunarEvents.count == 29)
 
-            verifySolunarEvent(solunarEvents[0], "2026-03-11T10:36:00Z", SolunarEventKind.moonrise)
+            verifySolunarEvent(solunarEvents[0], "2026-03-11T10:35:00Z", SolunarEventKind.moonrise)
             verifySolunarEvent(solunarEvents[1], "2026-03-11T11:02:00Z", SolunarEventKind.galacticCenterRise)
             verifySolunarEvent(solunarEvents[2], "2026-03-11T12:48:00Z", SolunarEventKind.astronomicalDawnStart)
             verifySolunarEvent(solunarEvents[3], "2026-03-11T13:24:00Z", SolunarEventKind.astronomicalDawnEnd)
@@ -557,12 +542,12 @@ struct SolunarTests {
             verifySolunarEvent(solunarEvents[7], "2026-03-11T13:59:00Z", SolunarEventKind.blueHourDawnStart)
             verifySolunarEvent(solunarEvents[8], "2026-03-11T14:11:00Z", SolunarEventKind.blueHourDawnEnd)
             verifySolunarEvent(solunarEvents[9], "2026-03-11T14:11:00Z", SolunarEventKind.goldenHourDawnStart)
-            verifySolunarEvent(solunarEvents[10], "2026-03-11T14:21:00Z", SolunarEventKind.moonApex)
+            verifySolunarEvent(solunarEvents[10], "2026-03-11T14:21:00Z", SolunarEventKind.moonTransit)
             verifySolunarEvent(solunarEvents[11], "2026-03-11T14:29:00Z", SolunarEventKind.civilDawnEnd)
             verifySolunarEvent(solunarEvents[12], "2026-03-11T14:29:00Z", SolunarEventKind.sunrise)
-            verifySolunarEvent(solunarEvents[13], "2026-03-11T14:39:00Z", SolunarEventKind.galacticCenterApex)
+            verifySolunarEvent(solunarEvents[13], "2026-03-11T14:39:00Z", SolunarEventKind.galacticCenterTransit)
             verifySolunarEvent(solunarEvents[14], "2026-03-11T15:10:00Z", SolunarEventKind.goldenHourDawnEnd)
-            verifySolunarEvent(solunarEvents[15], "2026-03-11T18:05:00Z", SolunarEventKind.moonset)
+            verifySolunarEvent(solunarEvents[15], "2026-03-11T18:06:00Z", SolunarEventKind.moonset)
             verifySolunarEvent(solunarEvents[16], "2026-03-11T18:17:00Z", SolunarEventKind.galacticCenterSet)
             verifySolunarEvent(solunarEvents[17], "2026-03-11T20:19:00Z", SolunarEventKind.solarNoon)
             verifySolunarEvent(solunarEvents[18], "2026-03-12T01:29:00Z", SolunarEventKind.goldenHourDuskStart)
@@ -623,8 +608,8 @@ struct SolunarTests {
             #expect(SolunarEventKind.goldenHourDawnStart.definingAltitude == -4.0)
             #expect(SolunarEventKind.goldenHourDuskEnd.definingAltitude == -4.0)
             #expect(SolunarEventKind.goldenHourDuskStart.definingAltitude == 6.0)
-            #expect(SolunarEventKind.moonrise.definingAltitude == 0.125)
-            #expect(SolunarEventKind.moonset.definingAltitude == 0.125)
+            #expect(SolunarEventKind.moonrise.definingAltitude == LunarCalculator.moonDefiningAltitude)
+            #expect(SolunarEventKind.moonset.definingAltitude == LunarCalculator.moonDefiningAltitude)
             #expect(SolunarEventKind.nauticalDawnEnd.definingAltitude == -6.0)
             #expect(SolunarEventKind.nauticalDawnStart.definingAltitude == -12.0)
             #expect(SolunarEventKind.nauticalDuskEnd.definingAltitude == -12.0)
@@ -645,7 +630,7 @@ struct SolunarTests {
             let current = Solunar.current(date: date, coordinates: Constant.longyearbyen)
             try #require(current.sunAltitudeInDegrees < SolunarEventKind.sunrise.definingAltitude!)
 
-            let nextSunrise = Solunar.nextSunrise(date: date, coordinates: Constant.longyearbyen)
+            let nextSunrise = try #require(Solunar.nextEvent(of: [.sunrise], from: date, coordinates: Constant.longyearbyen))
             #expect(nextSunrise.kind == .sunrise)
             #expect(nextSunrise.date == "2026-02-15T10:57:00Z".toDate()!)
         }
@@ -660,32 +645,9 @@ struct SolunarTests {
             let current = Solunar.current(date: date, coordinates: Constant.longyearbyen)
             try #require(current.sunAltitudeInDegrees > SolunarEventKind.sunrise.definingAltitude!)
 
-            let nextSunrise = Solunar.nextSunset(date: date, coordinates: Constant.longyearbyen)
-            #expect(nextSunrise.kind == .sunset)
-            #expect(nextSunrise.date == "2026-08-24T22:29:00Z".toDate()!)
-        }
-
-        private static func day(_ start: String) -> DateInterval {
-            let date = start.toDate()!
-            return DateInterval(start: date, end: date.add(days: 1))
-        }
-
-        @Test
-        func sunCanCrossAltitudeScreensPolarNight() throws {
-            let sunriseAltitude = SolunarEventKind.sunrise.definingAltitude!
-            let latitude = Constant.longyearbyen.latitude
-
-            #expect(!Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2025-12-25T00:00:00Z")))
-
-            #expect(!Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-05-25T00:00:00Z")))
-
-            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-02-16T00:00:00Z")))
-            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-08-25T00:00:00Z")))
-
-            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 47.6, interval: Self.day("2025-12-25T00:00:00Z")))
-            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 47.6, interval: Self.day("2026-06-21T00:00:00Z")))
-
-            #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 90.0, interval: Self.day("2025-12-25T00:00:00Z")))
+            let nextSunset = try #require(Solunar.nextEvent(of: [.sunset], from: date, coordinates: Constant.longyearbyen))
+            #expect(nextSunset.kind == .sunset)
+            #expect(nextSunset.date == "2026-08-24T22:29:00Z".toDate()!)
         }
     }
 
@@ -824,7 +786,7 @@ struct SolunarTests {
         @Test
         func accuracy() throws {
             let kinds: [SolunarEventKind] = [.sunrise, .sunset, .solarNoon, .astronomicalDuskEnd,
-                                             .moonrise, .moonset, .moonApex]
+                                             .moonrise, .moonset, .moonTransit]
             for city in cities {
                 let coordinate = city.locationDescriptor.coordinate
                 let name = city.locationDescriptor.name
@@ -853,7 +815,7 @@ struct SolunarTests {
         }
 
         static func trueTime(of event: SolunarEvent, coordinates: CLLocationCoordinate2D) -> Date? {
-            let isMoon = [SolunarEventKind.moonrise, .moonset, .moonApex].contains(event.kind)
+            let isMoon = [SolunarEventKind.moonrise, .moonset, .moonTransit].contains(event.kind)
 
             func value(_ date: Date) -> Double {
                 let current = Solunar.current(date: date, coordinates: coordinates)

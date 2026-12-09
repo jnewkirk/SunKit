@@ -1,70 +1,80 @@
 import Foundation
-import SwiftAA
 
 public enum LunarPhase: String, CaseIterable, Sendable, Codable {
-    case new = "New Moon"
-    case waningCrescent = "Waning Crescent"
-    case lastQuarter = "Last Quarter"
-    case waningGibbous = "Waning Gibbous"
-    case full = "Full Moon"
-    case waxingGibbous = "Waxing Gibbous"
-    case firstQuarter = "First Quarter"
-    case waxingCrescent = "Waxing Crescent"
-    
-    internal static func current(julianDay: JulianDay) -> LunarPhase {
-        let synodicMonth = 29.53058867
+    case new
+    case waningCrescent
+    case lastQuarter
+    case waningGibbous
+    case full
+    case waxingGibbous
+    case firstQuarter
+    case waxingCrescent
 
-        let searchMoon = Moon(julianDay: julianDay - 15)
-        
-        let newMoonTime = searchMoon.time(of: .newMoon, mean: false)
-        let firstQuarterTime = searchMoon.time(of: .firstQuarter, mean: false)
-        let fullMoonTime = searchMoon.time(of: .fullMoon, mean: false)
-        let lastQuarterTime = searchMoon.time(of: .lastQuarter, mean: false)
-        
-        let newDistance = abs(julianDay.value - newMoonTime.value)
-        let firstDistance = abs(julianDay.value - firstQuarterTime.value)
-        let fullDistance = abs(julianDay.value - fullMoonTime.value)
-        let lastDistance = abs(julianDay.value - lastQuarterTime.value)
-        
-        let majorThreshold = synodicMonth * 0.02
-        let quarterThreshold = synodicMonth * 0.05
-        
-        if newDistance <= majorThreshold {
-            return .new
-        }
-        if fullDistance <= majorThreshold {
-            return .full
-        }
-        if firstDistance <= quarterThreshold {
-            return .firstQuarter
-        }
-        if lastDistance <= quarterThreshold {
-            return .lastQuarter
-        }
-        
-        let phases: [(phase: LunarPhase, time: Double)] = [
-            (.new, newMoonTime.value),
-            (.firstQuarter, firstQuarterTime.value),
-            (.full, fullMoonTime.value),
-            (.lastQuarter, lastQuarterTime.value)
-        ]
-        
-        let pastPhases = phases.filter { $0.time <= julianDay.value }
-        guard let mostRecentPhase = pastPhases.max(by: { $0.time < $1.time }) else {
-            return .waningCrescent
-        }
-        
-        switch mostRecentPhase.phase {
+    public var name: String {
+        switch self {
         case .new:
-            return .waxingCrescent
-        case .firstQuarter:
-            return .waxingGibbous
-        case .full:
-            return .waningGibbous
+            return "New Moon"
+        case .waningCrescent:
+            return "Waning Crescent"
         case .lastQuarter:
-            return .waningCrescent
-        default:
-            return .waxingCrescent
+            return "Last Quarter"
+        case .waningGibbous:
+            return "Waning Gibbous"
+        case .full:
+            return "Full Moon"
+        case .waxingGibbous:
+            return "Waxing Gibbous"
+        case .firstQuarter:
+            return "First Quarter"
+        case .waxingCrescent:
+            return "Waxing Crescent"
         }
+    }
+
+    public init?(kind: SolunarEventKind) {
+        switch kind {
+        case .newMoon:
+            self = .new
+        case .firstQuarter:
+            self = .firstQuarter
+        case .fullMoon:
+            self = .full
+        case .lastQuarter:
+            self = .lastQuarter
+        default:
+            return nil
+        }
+    }
+
+    public static func current(at date: Date, on day: DateInterval) -> LunarPhase {
+        if let principal = nextPrincipalPhase(in: day) {
+            return principal
+        }
+
+        let search = DateInterval(start: date, duration: 10 * 86400)
+        switch nextPrincipalPhase(in: search) {
+        case .firstQuarter:
+            return .waxingCrescent
+        case .full:
+            return .waxingGibbous
+        case .lastQuarter:
+            return .waningGibbous
+        default:
+            return .waningCrescent
+        }
+    }
+
+    private static func nextPrincipalPhase(in interval: DateInterval) -> LunarPhase? {
+        var earliest: Date?
+        var phase: LunarPhase?
+        for kind in SolunarEventKind.moonPhaseEvents {
+            guard let date = MoonPhaseCalculator.dates(of: kind, in: interval).first else { continue }
+            if let current = earliest, current <= date {
+                continue
+            }
+            earliest = date
+            phase = LunarPhase(kind: kind)
+        }
+        return phase
     }
 }

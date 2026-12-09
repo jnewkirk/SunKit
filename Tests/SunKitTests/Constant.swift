@@ -15,6 +15,7 @@ struct Constant {
     static let anchorage = CLLocationCoordinate2D(latitude: 61.218056, longitude: -149.900284)
     static let puyallup = CLLocationCoordinate2D(latitude: 47.099, longitude: -122.256)
     static let bend = CLLocationCoordinate2D(latitude: 44.0582, longitude: -121.3153)
+    static let mcMurdo = CLLocationCoordinate2D(latitude: -77.846, longitude: 166.676)
     
     static let utcTimezone = TimeZone(identifier: "UTC")!
     static let pacificTimeZone = TimeZone(identifier: "America/Los_Angeles")!

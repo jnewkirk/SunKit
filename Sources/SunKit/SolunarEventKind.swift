@@ -41,13 +41,13 @@ public enum SolunarEventKind: Int, Codable, Sendable, CaseIterable {
 
     moonrise = 2000,
 
-    moonApex = 2100,
+    moonTransit = 2100,
 
     moonset = 2200,
 
     galacticCenterRise = 2300,
 
-    galacticCenterApex = 2400,
+    galacticCenterTransit = 2400,
 
     galacticCenterSet = 2500,
 
@@ -126,14 +126,14 @@ extension SolunarEventKind {
             return SolarCalculator.astronomicalDusk
         case .moonrise:
             return LunarCalculator.moonrise
-        case .moonApex:
-            return LunarCalculator.moonApex
+        case .moonTransit:
+            return LunarCalculator.moonTransit
         case .moonset:
             return LunarCalculator.moonset
         case .galacticCenterRise:
             return LunarCalculator.galacticCenterRise
-        case .galacticCenterApex:
-            return LunarCalculator.galacticCenterApex
+        case .galacticCenterTransit:
+            return LunarCalculator.galacticCenterTransit
         case .galacticCenterSet:
             return LunarCalculator.galacticCenterSet
         case .newMoon:
@@ -175,10 +175,13 @@ extension SolunarEventKind {
 
     public static let lunarEvents: [SolunarEventKind] = [
         .moonrise,
-        .moonApex,
-        .moonset,
+        .moonTransit,
+        .moonset
+    ]
+
+    public static let galacticEvents: [SolunarEventKind] = [
         .galacticCenterRise,
-        .galacticCenterApex,
+        .galacticCenterTransit,
         .galacticCenterSet
     ]
 

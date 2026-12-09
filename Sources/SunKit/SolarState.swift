@@ -3,10 +3,6 @@ public enum SolarState: Sendable, CaseIterable {
     case astronomicalTwilight
     case nauticalTwilight
     case civilTwilight
-    case blueHourDawn
-    case blueHourDusk
-    case goldenHourDawn
-    case goldenHourDusk
     case daylight
     
     public static func from(altitude: Double) -> SolarState {

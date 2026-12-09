@@ -19,14 +19,6 @@ struct NextEventTests {
     }
 
     @Test
-    func agreesWithNextSunriseAndNextSunset() {
-        for coordinates in [Constant.bend, Constant.cupertino, Constant.anchorage, Constant.longyearbyen] {
-            #expect(Solunar.nextEvent(of: [.sunrise], from: spring, coordinates: coordinates) == Solunar.nextSunrise(date: spring, coordinates: coordinates))
-            #expect(Solunar.nextEvent(of: [.sunset], from: spring, coordinates: coordinates) == Solunar.nextSunset(date: spring, coordinates: coordinates))
-        }
-    }
-
-    @Test
     func findsTheNextNewMoon() throws {
         let event = try #require(Solunar.nextEvent(of: [.newMoon], from: spring, coordinates: Constant.bend))
 
@@ -57,7 +49,7 @@ struct NextEventTests {
     func findsTheSunriseThatEndsPolarNight() throws {
         let event = try #require(Solunar.nextEvent(of: [.sunrise], from: polarNight, coordinates: Constant.longyearbyen))
 
-        #expect(event == Solunar.nextSunrise(date: polarNight, coordinates: Constant.longyearbyen))
+        #expect(event.kind == .sunrise)
         #expect(event.date > "2027-02-01T00:00:00Z".toDate()!)
         #expect(event.date < "2027-03-01T00:00:00Z".toDate()!)
     }
