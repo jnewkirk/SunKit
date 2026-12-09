@@ -640,13 +640,11 @@ struct SolunarTests {
             let date = "2025-12-25T00:00:00Z".toDate()!
             let events = Solunar.getEvents(interval: DateInterval(start: date, end: date.add(days: 1)), coordinates: Constant.longyearbyen, events: SolunarEventKind.solarEvents)
 
-            // Validate that we have no sunrise or sunset, and that the altitude is below the horizon
             try #require(events.count(.sunrise) == 0)
             try #require(events.count(.sunset) == 0)
             let current = Solunar.current(date: date, coordinates: Constant.longyearbyen)
             try #require(current.sunAltitudeInDegrees < SolunarEventKind.sunrise.definingAltitude!)
 
-            // Acquire the next sunrise
             let nextSunrise = Solunar.nextSunrise(date: date, coordinates: Constant.longyearbyen)
             #expect(nextSunrise.kind == .sunrise)
             #expect(nextSunrise.date == "2026-02-15T10:57:00Z".toDate()!)
@@ -657,13 +655,11 @@ struct SolunarTests {
             let date = "2026-05-25T00:00:00Z".toDate()!
             let events = Solunar.getEvents(interval: DateInterval(start: date, end: date.add(days: 1)), coordinates: Constant.longyearbyen, events: SolunarEventKind.solarEvents)
 
-            // Validate that we have no sunrise or sunset, and that the altitude is above the horizon
             try #require(events.count(.sunrise) == 0)
             try #require(events.count(.sunset) == 0)
             let current = Solunar.current(date: date, coordinates: Constant.longyearbyen)
             try #require(current.sunAltitudeInDegrees > SolunarEventKind.sunrise.definingAltitude!)
 
-            // Acquire the next sunrise
             let nextSunrise = Solunar.nextSunset(date: date, coordinates: Constant.longyearbyen)
             #expect(nextSunrise.kind == .sunset)
             #expect(nextSunrise.date == "2026-08-24T22:29:00Z".toDate()!)
@@ -679,22 +675,16 @@ struct SolunarTests {
             let sunriseAltitude = SolunarEventKind.sunrise.definingAltitude!
             let latitude = Constant.longyearbyen.latitude
 
-            // Continuous night: no crossing possible, screen must reject
             #expect(!Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2025-12-25T00:00:00Z")))
 
-            // Continuous day: no crossing possible either
             #expect(!Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-05-25T00:00:00Z")))
 
-            // The known first-sunrise and first-sunset days must pass the screen
-            // (a false negative here would make nextSunrise/nextSunset skip the event)
             #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-02-16T00:00:00Z")))
             #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: latitude, interval: Self.day("2026-08-25T00:00:00Z")))
 
-            // An ordinary mid-latitude location passes year-round
             #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 47.6, interval: Self.day("2025-12-25T00:00:00Z")))
             #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 47.6, interval: Self.day("2026-06-21T00:00:00Z")))
 
-            // Degenerate geometry at the exact pole fails open (returns true)
             #expect(Solunar.sunCanCrossAltitude(sunriseAltitude, latitude: 90.0, interval: Self.day("2025-12-25T00:00:00Z")))
         }
     }
@@ -732,9 +722,6 @@ struct SolunarTests {
                         let previous = sorted[idx]
                         let next = sorted[idx + 1]
                         let hours = next.timeIntervalSince(previous) / 3600
-                        // It should repeat roughly every 24 hours (so we'll give it 36, just to make sure
-                        // we're not skipping a day), or in some instances it may span may days, like polar
-                        // night or polay day, so 60+ hours is also considered reasonable
                         #expect(hours <= 36 || hours >= 60,
                                 "\(kind) lost after \(previous) at \(city.locationDescriptor.name)")
                     }
@@ -773,7 +760,6 @@ struct SolunarTests {
             return windows
         }
 
-        /// getEvents over a year returns the same events as 365 one-day calls.
         @Test
         func longEqualsShort() throws {
             for city in cities {
@@ -791,24 +777,12 @@ struct SolunarTests {
                         long.insert(event.date)
                     }
 
-                    let shortSorted = short.sorted()
-                    let longSorted = long.sorted()
-                    #expect(shortSorted.count == longSorted.count,
-                            "\(kind) at \(name): \(shortSorted.count) from one-day calls, \(longSorted.count) from one year-long call")
-                    guard shortSorted.count == longSorted.count else { continue }
-
-                    // The two scans bracket each crossing differently, and bisection stops within a
-                    // second of it, so the same event can round to neighboring minutes.
-                    for idx in 0..<shortSorted.count {
-                        let gap = abs(shortSorted[idx].timeIntervalSince(longSorted[idx]))
-                        #expect(gap <= 60, "\(kind) at \(name): \(shortSorted[idx]) one-day vs \(longSorted[idx]) year-long")
-                    }
+                    #expect(short == long,
+                            "\(kind) at \(name): \(short.count) from one-day calls, \(long.count) from one year-long call, \(short.symmetricDifference(long).sorted()) in only one")
                 }
             }
         }
 
-        /// For any event time t, the windows [t − 24h, t) and [t, t + 24h) return it exactly once,
-        /// from the second.
         @Test
         func seams() throws {
             for city in cities {
@@ -822,9 +796,8 @@ struct SolunarTests {
                         let after = Solunar.getEvents(interval: DateInterval(start: seam, end: seam.addingTimeInterval(86400)),
                                                       coordinates: coordinate, events: [kind])
 
-                        // Within a minute of the seam is the same event; see longEqualsShort.
-                        let fromBefore = before.count(where: { abs($0.date.timeIntervalSince(seam)) <= 60 })
-                        let fromAfter = after.count(where: { abs($0.date.timeIntervalSince(seam)) <= 60 })
+                        let fromBefore = before.count(where: { $0.date == seam })
+                        let fromAfter = after.count(where: { $0.date == seam })
                         #expect(fromBefore == 0, "\(kind) at \(seam) at \(name) returned by the window that ends there")
                         #expect(fromAfter == 1, "\(kind) at \(seam) at \(name) returned \(fromAfter) times by the window that starts there")
                     }
@@ -832,7 +805,6 @@ struct SolunarTests {
             }
         }
 
-        /// Every returned date satisfies start <= date < end.
         @Test
         func inRange() throws {
             for city in cities {
@@ -849,14 +821,10 @@ struct SolunarTests {
             }
         }
 
-        /// Reported times sit within rounding of the moment the Sun actually crosses the defining
-        /// altitude, found by bisection on Solunar.current.
-        ///
-        /// The mean is signed: rounding to the minute alone puts the mean absolute error near 15 s,
-        /// so a bias (like the 69 s the old UTCtoTT() call introduced) shows up in the signed mean.
         @Test
         func accuracy() throws {
-            let kinds: [SolunarEventKind] = [.sunrise, .sunset, .solarNoon, .astronomicalDuskEnd]
+            let kinds: [SolunarEventKind] = [.sunrise, .sunset, .solarNoon, .astronomicalDuskEnd,
+                                             .moonrise, .moonset, .moonApex]
             for city in cities {
                 let coordinate = city.locationDescriptor.coordinate
                 let name = city.locationDescriptor.name
@@ -884,16 +852,17 @@ struct SolunarTests {
             }
         }
 
-        /// The moment the Sun reaches the event's defining altitude, or crosses the meridian for
-        /// solar noon, found by bisection on Solunar.current within two minutes of the reported time.
         static func trueTime(of event: SolunarEvent, coordinates: CLLocationCoordinate2D) -> Date? {
+            let isMoon = [SolunarEventKind.moonrise, .moonset, .moonApex].contains(event.kind)
+
             func value(_ date: Date) -> Double {
                 let current = Solunar.current(date: date, coordinates: coordinates)
+                let bodyAltitude = isMoon ? current.moonAltitudeInDegrees : current.sunAltitudeInDegrees
+                let bodyAzimuth = isMoon ? current.moonAzimuthAngleInDegrees : current.sunAzimuthAngleInDegrees
                 if let altitude = event.kind.definingAltitude {
-                    return current.sunAltitudeInDegrees - altitude
+                    return bodyAltitude - altitude
                 }
-                // Positive while the Sun is east of the meridian, negative while west.
-                return sin(current.sunAzimuthAngleInDegrees * .pi / 180)
+                return sin(bodyAzimuth * .pi / 180)
             }
 
             var low = event.date.addingTimeInterval(-120)

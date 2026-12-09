@@ -15,7 +15,6 @@ struct MoonPhaseCalculator : SolunarCalculator {
 
     func calculate(interval: DateInterval, coordinates: GeographicCoordinates) -> [Date] {
         var dates: [Date] = []
-        // A phase up to half a minute before the start can round into the interval.
         var searchStart = interval.start.addingTimeInterval(-30)
         while searchStart < interval.end {
             let date = Moon(julianDay: JulianDay(searchStart)).time(of: moonPhase, mean: false).date

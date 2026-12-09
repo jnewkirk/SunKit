@@ -6,10 +6,12 @@ struct Constant {
     static let testSolarDataFile = "testSolarData"
     static let testSolunarDataFile = "testSolunarData"
     static let testLunarDataFile = "testLunarData"
+    static let testDataFolder = "TestData"
+    static let regenerateTestDataVariable = "SUNKIT_REGENERATE_TEST_DATA"
 
     static let alienThrone = CLLocationCoordinate2D(latitude: 36.148817, longitude: -107.980578)
     static let cupertino = CLLocationCoordinate2D(latitude: 37.322998, longitude: -122.032181)
-    static let longyearbyen = CLLocationCoordinate2D(latitude: 78.22, longitude: 15.63)  // Imprecision here because we use data from https://www.timeanddate.com/sun/norway/longyearbyen?month=4&year=2025
+    static let longyearbyen = CLLocationCoordinate2D(latitude: 78.22, longitude: 15.63)
     static let anchorage = CLLocationCoordinate2D(latitude: 61.218056, longitude: -149.900284)
     static let puyallup = CLLocationCoordinate2D(latitude: 47.099, longitude: -122.256)
     static let bend = CLLocationCoordinate2D(latitude: 44.0582, longitude: -121.3153)

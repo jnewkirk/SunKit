@@ -7,7 +7,6 @@ public struct Solunar {
         let geoCoordinates = GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude))
         let julianDay = JulianDay(date)
 
-        // Solar calculations
         let sun = Sun(julianDay: julianDay)
         let sunEquatorialCoordinates = sun.equatorialCoordinates
         let sunHorizontalCoordinates = sunEquatorialCoordinates.makeHorizontalCoordinates(
@@ -16,7 +15,6 @@ public struct Solunar {
         )
         let sunAltitude = sunHorizontalCoordinates.altitude.value
 
-        // Moon calculations
         let moon = Moon(julianDay: julianDay)
         let moonEquatorialCoordinates = moon.equatorialCoordinates
         let moonHorizontalCoordinates = moonEquatorialCoordinates.makeHorizontalCoordinates(
@@ -51,11 +49,6 @@ public struct Solunar {
         )
     }
 
-    /// Every event of the given kinds in `interval`, sorted by date.
-    ///
-    /// Dates are rounded to the minute, and an event is returned when its rounded date satisfies
-    /// `interval.start <= date < interval.end`. Windows that meet end to start therefore return
-    /// each event exactly once, from the window whose start is at or before it.
     public static func getEvents(interval: DateInterval,
                                  coordinates: CLLocationCoordinate2D,
                                  events: [SolunarEventKind]) -> [SolunarEvent] {
@@ -80,8 +73,40 @@ public struct Solunar {
         guard let calculator = event.calculator() else { return }
 
         for date in calculator.calculate(interval: interval, coordinates: coordinates) {
-            results.append(SolunarEvent(date, event, coordinates))
+            results.append(SolunarEvent(date: date, kind: event, coordinates: coordinates))
         }
+    }
+
+    public static func nextEvent(of kinds: [SolunarEventKind],
+                                 from date: Date,
+                                 coordinates: CLLocationCoordinate2D,
+                                 within days: Int = 400) -> SolunarEvent? {
+        let secondsPerDay: TimeInterval = 86400
+        let limit = date.addingTimeInterval(Double(days) * secondsPerDay)
+        var start = date
+        var length = secondsPerDay
+
+        while start < limit {
+            let end = min(start.addingTimeInterval(length), limit)
+            let events = getEvents(interval: DateInterval(start: start, end: end), coordinates: coordinates, events: kinds)
+            if let event = events.first {
+                return event
+            }
+            start = end
+            length *= 2
+        }
+        return nil
+    }
+
+    public static func crossings(of body: CelestialBody,
+                                 altitude: Measurement<UnitAngle>,
+                                 in interval: DateInterval,
+                                 coordinates: CLLocationCoordinate2D) -> [Crossing] {
+        let geoCoordinates = GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude))
+        return CrossingFinder.crossings(of: body,
+                                        altitude: altitude.converted(to: .degrees).value,
+                                        in: interval,
+                                        for: geoCoordinates)
     }
 
     public static func nextSunrise(date: Date, coordinates: CLLocationCoordinate2D) -> SolunarEvent {
@@ -118,8 +143,6 @@ public struct Solunar {
     }
 
     static func sunCanCrossAltitude(_ altitude: Double, latitude: Double, interval: DateInterval) -> Bool {
-        // Covers ~0.5° of declination slack at high latitudes; the declination moves
-        // at most ~0.4°/day, so this is well over a full day of safety.
         let margin = 0.05
         let phi = latitude * .pi / 180
         let sinAltitude = sin(altitude * .pi / 180)
@@ -128,8 +151,6 @@ public struct Solunar {
             let declination = Sun(julianDay: JulianDay(date)).equatorialCoordinates.delta.value * .pi / 180
             let denominator = cos(phi) * cos(declination)
             guard abs(denominator) > 1e-9 else {
-                // Degenerate geometry (e.g. the exact pole): fail open to the
-                // precise computation rather than risk skipping a real event.
                 return true
             }
             let cosH = (sinAltitude - sin(phi) * sin(declination)) / denominator

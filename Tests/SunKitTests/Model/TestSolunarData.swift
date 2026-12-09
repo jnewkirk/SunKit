@@ -39,8 +39,11 @@ extension TestSolunarData {
     }
     
     static func save(_ testLocations: [TestSolunarData]) {
-        let currentPath = FileManager.default.currentDirectoryPath
-        let url = URL(fileURLWithPath: currentPath).appendingPathComponent(Constant.testSolunarDataFile + ".json")
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent(Constant.testDataFolder)
+            .appendingPathComponent(Constant.testSolunarDataFile + ".json")
 
         do {
             let encoder = JSONEncoder()

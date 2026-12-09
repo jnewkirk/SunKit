@@ -1,9 +1,10 @@
 import CoreLocation
+import Foundation
 import SwiftAA
 import Testing
 @testable import SunKit
 
-@Suite(.disabled())
+@Suite(.enabled(if: ProcessInfo.processInfo.environment[Constant.regenerateTestDataVariable] != nil))
 struct TestDataGenerator {
     @Test
     func generateSolunarData() {

@@ -9,7 +9,6 @@ public enum SolarState: Sendable, CaseIterable {
     case goldenHourDusk
     case daylight
     
-    /// Determines the sun's position based on its altitude angle in degrees and whether the sun is rising
     public static func from(altitude: Double) -> SolarState {
         switch altitude {
         case ..<(-18.0):

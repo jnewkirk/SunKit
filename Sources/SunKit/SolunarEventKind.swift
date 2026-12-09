@@ -3,7 +3,6 @@ import SwiftAA
 
 public enum SolunarEventKind: Int, Codable, Sendable, CaseIterable {
     case
-    // Solar
     astronomicalDawnStart = 100,
 
     astronomicalDawnEnd = 200,
@@ -40,7 +39,6 @@ public enum SolunarEventKind: Int, Codable, Sendable, CaseIterable {
 
     astronomicalDuskEnd = 1300,
 
-    // Lunar
     moonrise = 2000,
 
     moonApex = 2100,

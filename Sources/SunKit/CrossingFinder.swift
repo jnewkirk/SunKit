@@ -1,11 +1,13 @@
 import Foundation
 import SwiftAA
 
-enum Body: Sendable {
+public enum CelestialBody: Sendable {
     case sun
     case moon
     case galacticCenter
+}
 
+extension CelestialBody {
     func equatorialCoordinates(at julianDay: JulianDay) -> EquatorialCoordinates {
         switch self {
         case .sun:
@@ -22,7 +24,6 @@ enum Body: Sendable {
         return equatorialCoordinates(at: julianDay).makeHorizontalCoordinates(for: location, at: julianDay)
     }
 
-    /// How fast the hour angle grows, in degrees per second.
     var hourAngleRate: Double {
         switch self {
         case .sun:
@@ -35,28 +36,22 @@ enum Body: Sendable {
     }
 }
 
-enum CrossingDirection: Sendable {
+public enum CrossingDirection: Sendable {
     case rising
     case setting
 }
 
-struct Crossing: Sendable {
-    let date: Date
-    let direction: CrossingDirection
+public struct Crossing: Hashable, Sendable {
+    public let date: Date
+    public let direction: CrossingDirection
 }
 
-/// Equatorial coordinates of one body over one scan.
-///
-/// The Sun and Moon are computed on the hour, only for hours a scan touches, and
-/// interpolated linearly between. Over an hour that is within about 0.001° for the
-/// Moon, under 0.3 s of timing. The galactic center is precessed once per UT day, at
-/// noon; precession over half a day is about 0.07", far below the bisection tolerance.
 final class Ephemeris {
-    private let body: Body
+    private let body: CelestialBody
     private var nodes: [Int: (rightAscension: Double, declination: Double)] = [:]
     private var precessedByDay: [Int: EquatorialCoordinates] = [:]
 
-    init(body: Body) {
+    init(body: CelestialBody) {
         self.body = body
     }
 
@@ -71,7 +66,6 @@ final class Ephemeris {
         let before = node(index)
         let after = node(index + 1)
 
-        // Right ascension in degrees, interpolated the short way across 0°/360°.
         var change = after.rightAscension - before.rightAscension
         if change > 180 {
             change -= 360
@@ -111,41 +105,44 @@ final class Ephemeris {
 }
 
 enum CrossingFinder {
-    /// Smallest and largest jump between samples.
     static let minimumStep: TimeInterval = 60
     static let maximumStep: TimeInterval = 6 * 3600
 
-    /// Bisection stops when the bracket is narrower than this. Results are rounded to the minute.
     static let tolerance: TimeInterval = 1
 
-    // MARK: Calculator entry points
-    //
-    // Both entry points round first and then test, half-open: an event belongs to `interval`
-    // when start <= minute < end, using the minute that is returned. The scan runs a little past
-    // each end so a crossing just outside the interval that rounds into it is still found.
-
-    static func crossingDates(of body: Body,
+    static func crossingDates(of body: CelestialBody,
                               direction: CrossingDirection,
                               altitude: Double,
                               in interval: DateInterval,
                               for location: GeographicCoordinates) -> [Date] {
+        var dates: [Date] = []
+        for crossing in crossings(of: body, altitude: altitude, in: interval, for: location)
+        where crossing.direction == direction {
+            dates.append(crossing.date)
+        }
+        return dates
+    }
+
+    static func crossings(of body: CelestialBody,
+                          altitude: Double,
+                          in interval: DateInterval,
+                          for location: GeographicCoordinates) -> [Crossing] {
         let ephemeris = Ephemeris(body: body)
         func value(_ date: Date) -> Double {
             height(ephemeris, at: date, for: location, above: altitude)
         }
 
-        var dates: [Date] = []
-        for crossing in crossings(ephemeris, altitude: altitude, in: widened(interval), for: location)
-        where crossing.direction == direction {
+        var found: [Crossing] = []
+        for crossing in crossings(ephemeris, altitude: altitude, in: widened(interval), for: location) {
             let minute = roundedMinute(crossing.date, value)
             if interval.start <= minute && minute < interval.end {
-                dates.append(minute)
+                found.append(Crossing(date: minute, direction: crossing.direction))
             }
         }
-        return dates
+        return found
     }
 
-    static func transitDates(of body: Body,
+    static func transitDates(of body: CelestialBody,
                              minimumAltitude: Double? = nil,
                              in interval: DateInterval,
                              for location: GeographicCoordinates) -> [Date] {
@@ -168,19 +165,10 @@ enum CrossingFinder {
         return dates
     }
 
-    /// The interval plus the half minute on each side whose crossings can round into it, and a
-    /// second for bisection.
     private static func widened(_ interval: DateInterval) -> DateInterval {
         DateInterval(start: interval.start.addingTimeInterval(-31), end: interval.end.addingTimeInterval(31))
     }
 
-    /// The minute a crossing rounds to, decided by the sign of `value` at the half minutes on
-    /// either side.
-    ///
-    /// `estimate` is within a second of the crossing, but where exactly depends on how the scan
-    /// bracketed it, so two windows that share an event could round it to neighboring minutes.
-    /// The signs at fixed half minutes do not depend on the scan, so every window rounds the same
-    /// crossing to the same minute.
     private static func roundedMinute(_ estimate: Date, _ value: (Date) -> Double) -> Date {
         let minute = estimate.toNearestMinute()
         let negativeBefore = value(minute.addingTimeInterval(-30)) < 0
@@ -188,19 +176,13 @@ enum CrossingFinder {
         if negativeBefore != negativeAfter {
             return minute
         }
-        // The crossing is just past the half minute on the estimate's side.
         return minute.addingTimeInterval(estimate < minute ? -60 : 60)
     }
 
-    // MARK: Primitive
-
-    /// The fastest any SunKit body's altitude can change at this latitude, in degrees per second.
-    /// |dh/dt| = ω·cos φ·|sin A| ≤ ω·cos φ, plus 0.6°/h for the Moon's own motion.
     private static func maximumRate(latitude: Double) -> Double {
         (15.05 * abs(cos(latitude * .pi / 180)) + 0.6) / 3600
     }
 
-    /// Degrees the body is above `altitude`; negative below it.
     private static func height(_ ephemeris: Ephemeris,
                                at date: Date,
                                for location: GeographicCoordinates,
@@ -210,8 +192,6 @@ enum CrossingFinder {
         return horizontal.altitude.value - altitude
     }
 
-    /// Hour angle in degrees, in (-180, 180]. Negative east of the meridian, zero at the upper
-    /// transit, positive west.
     private static func hourAngle(_ ephemeris: Ephemeris,
                                   at date: Date,
                                   for location: GeographicCoordinates) -> Double {
@@ -227,11 +207,6 @@ enum CrossingFinder {
         return angle
     }
 
-    /// Every time in `interval` at which `body` crosses `altitude` degrees.
-    ///
-    /// Each jump is as long as the body needs, at its fastest possible rate, to reach the
-    /// threshold, so no crossing can fall between two samples. The only events this can
-    /// miss are grazes shorter than `minimumStep`.
     private static func crossings(_ ephemeris: Ephemeris,
                                   altitude: Double,
                                   in interval: DateInterval,
@@ -246,7 +221,6 @@ enum CrossingFinder {
         var previousHeight = value(previousDate)
 
         while previousDate < interval.end {
-            // The body cannot reach the threshold sooner than this.
             let reachable = abs(previousHeight) / rate
             let stride = min(max(reachable, minimumStep), maximumStep)
             let nextDate = min(previousDate.addingTimeInterval(stride), interval.end)
@@ -264,12 +238,10 @@ enum CrossingFinder {
         return found
     }
 
-    /// Every upper transit of `body` in `interval`: the moment its hour angle passes zero.
     private static func transits(_ ephemeris: Ephemeris,
-                                 body: Body,
+                                 body: CelestialBody,
                                  in interval: DateInterval,
                                  for location: GeographicCoordinates) -> [Date] {
-        // Newton's method on the hour angle, using its nominal rate as the derivative.
         func refine(_ start: Date) -> Date {
             var date = start
             for _ in 0..<6 {
@@ -294,8 +266,6 @@ enum CrossingFinder {
         }
         return found
     }
-
-    // MARK: Root finding
 
     private static func bisect(_ value: (Date) -> Double, from start: Date, to end: Date) -> Date {
         var low = start
