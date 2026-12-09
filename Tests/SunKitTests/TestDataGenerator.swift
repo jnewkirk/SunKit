@@ -15,7 +15,7 @@ struct TestDataGenerator {
         for locationDescriptor in locationDescriptors {
             let startDate = date.midnightLocal(timeZone: locationDescriptor.timeZone)
             let endDate = startDate.add(days: 1)
-            let solunarEvents = Solunar.getEvents(interval: DateInterval(start: startDate, end: endDate), coordinates: locationDescriptor.coordinate, events: SolunarEventKind.allCases)
+            let solunarEvents = Solunar.events(of: SolunarEventKind.allCases, in: DateInterval(start: startDate, end: endDate), coordinates: locationDescriptor.coordinate)
 
             newData.append(solunarEvents.testSolunarData(startDate, endDate, locationDescriptor))
         }

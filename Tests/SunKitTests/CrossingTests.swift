@@ -13,7 +13,7 @@ struct CrossingTests {
 
     func expected(_ rising: SolunarEventKind, _ setting: SolunarEventKind, coordinates: CLLocationCoordinate2D) -> [Crossing] {
         var crossings: [Crossing] = []
-        for event in Solunar.getEvents(interval: week, coordinates: coordinates, events: [rising, setting]) {
+        for event in Solunar.events(of: [rising, setting], in: week, coordinates: coordinates) {
             crossings.append(Crossing(date: event.date, direction: event.kind == rising ? .rising : .setting))
         }
         return crossings
@@ -82,8 +82,7 @@ struct CrossingTests {
     @Test
     func higherCrossingsFallBetweenRiseAndSet() throws {
         let day = DateInterval(start: "2026-07-10T00:00:00Z".toDate()!, duration: 86400)
-        let events = Solunar.getEvents(interval: DateInterval(start: day.start, duration: 2 * 86400), coordinates: Constant.bend,
-                                       events: [.galacticCenterRise, .galacticCenterSet])
+        let events = Solunar.events(of: [.galacticCenterRise, .galacticCenterSet], in: DateInterval(start: day.start, duration: 2 * 86400), coordinates: Constant.bend)
         let rise = try #require(events.first(where: { $0.kind == .galacticCenterRise }))
         let set = try #require(events.first(where: { $0.kind == .galacticCenterSet && $0.date > rise.date }))
 

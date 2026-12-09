@@ -17,7 +17,7 @@ SunKit is a Swift package for Sun, Moon and galactic center events: rise, set an
 ## Installation
 
 ```swift
-.package(url: "https://github.com/jnewkirk/SunKit", from: "4.0.0")
+.package(url: "https://github.com/jnewkirk/SunKit", from: "4.1.0")
 ```
 
 SunKit needs iOS 17 or macOS 12.
@@ -31,7 +31,7 @@ import SunKit
 let bend = CLLocationCoordinate2D(latitude: 44.0582, longitude: -121.3153)
 let day = DateInterval(start: startOfDay, duration: 86400)
 
-let events = Solunar.getEvents(interval: day, coordinates: bend, events: [.sunrise, .sunset, .moonrise])
+let events = Solunar.events(of: [.sunrise, .sunset, .moonrise], in: day, coordinates: bend)
 let sunrise = Solunar.nextEvent(of: [.sunrise], from: .now, coordinates: bend)
 let nights = Solunar.nights(from: .now, coordinates: bend, count: 3)
 let moon = Solunar.position(of: .moon, at: .now, coordinates: bend)
@@ -40,7 +40,7 @@ let phase = LunarPhase.current(at: .now, on: day)
 
 | Call | Returns |
 | --- | --- |
-| `Solunar.getEvents(interval:coordinates:events:)` | Every event of the given kinds in an interval, in order |
+| `Solunar.events(of:in:coordinates:)` | Every event of the given kinds in an interval, in order |
 | `Solunar.nextEvent(of:from:coordinates:within:)` | The first event of any of the given kinds at or after a date |
 | `Solunar.nights(from:coordinates:count:within:)` | Sunset to the next sunrise |
 | `Solunar.darkness(from:coordinates:count:within:)` | Astronomical dusk to astronomical dawn |
@@ -48,7 +48,7 @@ let phase = LunarPhase.current(at: .now, on: day)
 | `Solunar.crossings(of:altitude:in:coordinates:)` | When a body crosses an altitude, rising or setting |
 | `Solunar.position(of:at:coordinates:)` | A body's azimuth and altitude |
 | `Solunar.visibility(of:on:coordinates:)` | Whether a body crosses the horizon in a day, stays up or stays down |
-| `Solunar.current(date:coordinates:)` | The Sun's and Moon's positions and states at a moment |
+| `Solunar.status(at:coordinates:)` | The Sun's and Moon's positions and states at a moment |
 | `LunarPhase.current(at:on:)` | The Moon's phase for a day |
 
 A body is `.sun`, `.moon` or `.galacticCenter`.
@@ -81,10 +81,12 @@ A body is `.sun`, `.moon` or `.galacticCenter`.
 - Any other day is named by the next of those four: Waxing Crescent before First Quarter, Waxing Gibbous before Full Moon, Waning Gibbous before Last Quarter, Waning Crescent before New Moon.
 - The caller supplies the day as a `DateInterval`, so the same moment can be a different phase day in different time zones.
 
-## Moving from 3.x to 4.0
+## Moving from 3.x to 4.1
 
-| 3.x | 4.0 |
+| 3.x | 4.1 |
 | --- | --- |
+| `Solunar.getEvents(interval:coordinates:events:)` | `Solunar.events(of:in:coordinates:)` |
+| `Solunar.current(date:coordinates:)` | `Solunar.status(at:coordinates:)` |
 | `Solunar.nextSunrise(date:coordinates:)` | `Solunar.nextEvent(of: [.sunrise], from:coordinates:)`, which returns an optional |
 | `Solunar.nextSunset(date:coordinates:)` | `Solunar.nextEvent(of: [.sunset], from:coordinates:)`, which returns an optional |
 | `SolunarEvent(date, kind, coordinates)` | `SolunarEvent(date:kind:coordinates:)` |
@@ -95,7 +97,7 @@ A body is `.sun`, `.moon` or `.galacticCenter`.
 | `LunarPhase.rawValue` for display | `LunarPhase.name` |
 | `SolarState.blueHourDawn`, `blueHourDusk`, `goldenHourDawn`, `goldenHourDusk` | Removed; they were never returned. Use `MagicHour` |
 
-Other changes in 4.0:
+Other changes since 3.x:
 
 - Moon altitudes are up to 1° lower, most near the horizon, because they now include parallax.
 - Some moonrise and moonset times move by one minute.

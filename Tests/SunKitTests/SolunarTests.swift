@@ -17,8 +17,8 @@ struct SolunarTests {
                 let start = testLocation.events.first(.goldenHourDawnStart)
                 let end = testLocation.events.first(.goldenHourDawnEnd)
                 if let start, let end {
-                    let solunarStatus = Solunar.current(
-                        date: start.date.midpoint(end.date),
+                    let solunarStatus = Solunar.status(
+                        at: start.date.midpoint(end.date),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.magicHour == .goldenHour)
@@ -32,8 +32,8 @@ struct SolunarTests {
         func goldenHourDusk() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.goldenHourDuskStart), let end = testLocation.events.first(.goldenHourDuskEnd) {
-                    let solunarStatus = Solunar.current(
-                        date: start.date.midpoint(end.date),
+                    let solunarStatus = Solunar.status(
+                        at: start.date.midpoint(end.date),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.magicHour == .goldenHour)
@@ -47,8 +47,8 @@ struct SolunarTests {
         func blueHourDawn() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.blueHourDawnStart), let end = testLocation.events.first(.blueHourDawnEnd) {
-                    let solunarStatus = Solunar.current(
-                        date: start.date.midpoint(end.date),
+                    let solunarStatus = Solunar.status(
+                        at: start.date.midpoint(end.date),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.magicHour == .blueHour)
@@ -62,8 +62,8 @@ struct SolunarTests {
         func blueHourDusk() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.blueHourDuskStart), let end = testLocation.events.first(.blueHourDuskEnd) {
-                    let solunarStatus = Solunar.current(
-                        date: start.date.midpoint(end.date),
+                    let solunarStatus = Solunar.status(
+                        at: start.date.midpoint(end.date),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.magicHour == .blueHour)
@@ -77,8 +77,8 @@ struct SolunarTests {
         func nighttime() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.astronomicalDawnStart) {
-                    let solunarStatus = Solunar.current(
-                        date: start.date,
+                    let solunarStatus = Solunar.status(
+                        at: start.date,
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.magicHour == nil)
@@ -92,8 +92,8 @@ struct SolunarTests {
         func daytime() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.solarNoon) {
-                    let solunarStatus = Solunar.current(
-                        date: start.date,
+                    let solunarStatus = Solunar.status(
+                        at: start.date,
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.magicHour == nil)
@@ -113,8 +113,8 @@ struct SolunarTests {
 
         func solarState(_ start: Date?, _ end: Date?, _ coordinates: CLLocationCoordinate2D) -> SolarState? {
             guard let start, let end else { return nil }
-            let solunarStatus = Solunar.current(
-                date: start.midpoint(end),
+            let solunarStatus = Solunar.status(
+                at: start.midpoint(end),
                 coordinates: coordinates
             )
             return solunarStatus.solarState
@@ -124,8 +124,8 @@ struct SolunarTests {
         func night() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.astronomicalDawnStart) {
-                    let solunarStatus = Solunar.current(
-                        date: start.date.add(minutes: -5),
+                    let solunarStatus = Solunar.status(
+                        at: start.date.add(minutes: -5),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.solarState == .night)
@@ -217,8 +217,8 @@ struct SolunarTests {
         func daylight() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.sunrise) {
-                    let solunarStatus = Solunar.current(
-                        date: start.date.add(minutes: 5),
+                    let solunarStatus = Solunar.status(
+                        at: start.date.add(minutes: 5),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.solarState == .daylight)
@@ -230,7 +230,7 @@ struct SolunarTests {
         func sunAzimuthAndAltitude() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.solarNoon) {
-                    let solunarStatus = Solunar.current(date: start.date, coordinates: testLocation.locationDescriptor.coordinate)
+                    let solunarStatus = Solunar.status(at: start.date, coordinates: testLocation.locationDescriptor.coordinate)
                     #expect (solunarStatus.sunAltitudeInDegrees == start.altitudeInDegrees)
                     #expect (solunarStatus.sunAzimuthAngleInDegrees == start.azimuthAngleInDegrees)
                 }
@@ -241,7 +241,7 @@ struct SolunarTests {
         func moonAzimuthAndAltitude() throws {
             for testLocation in testData {
                 if let start = testLocation.events.first(.moonTransit) {
-                    let solunarStatus = Solunar.current(date: start.date, coordinates: testLocation.locationDescriptor.coordinate)
+                    let solunarStatus = Solunar.status(at: start.date, coordinates: testLocation.locationDescriptor.coordinate)
                     #expect (solunarStatus.moonAltitudeInDegrees == start.altitudeInDegrees)
                     #expect (solunarStatus.moonAzimuthAngleInDegrees == start.azimuthAngleInDegrees)
                 }
@@ -260,8 +260,8 @@ struct SolunarTests {
         func moonrise() throws {
             for testLocation in testData {
                 if let moonrise = testLocation.events.first(.moonrise) {
-                    let solunarStatus = Solunar.current(
-                        date: moonrise.date.add(minutes: 5),
+                    let solunarStatus = Solunar.status(
+                        at: moonrise.date.add(minutes: 5),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.moonState == .risen)
@@ -273,8 +273,8 @@ struct SolunarTests {
         func moonset() throws {
             for testLocation in testData {
                 if let moonset = testLocation.events.first(.moonset) {
-                    let solunarStatus = Solunar.current(
-                        date: moonset.date.add(minutes: 5),
+                    let solunarStatus = Solunar.status(
+                        at: moonset.date.add(minutes: 5),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.moonState == .set)
@@ -294,8 +294,8 @@ struct SolunarTests {
         func galacticCenterRise() throws {
             for testLocation in testData {
                 if let rise = testLocation.events.first(.galacticCenterRise) {
-                    let solunarStatus = Solunar.current(
-                        date: rise.date.add(minutes: 5),
+                    let solunarStatus = Solunar.status(
+                        at: rise.date.add(minutes: 5),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.galacticCenterState == .risen)
@@ -307,8 +307,8 @@ struct SolunarTests {
         func galacticCenterSet() throws {
             for testLocation in testData {
                 if let set = testLocation.events.first(.galacticCenterSet) {
-                    let solunarStatus = Solunar.current(
-                        date: set.date.add(minutes: 5),
+                    let solunarStatus = Solunar.status(
+                        at: set.date.add(minutes: 5),
                         coordinates: testLocation.locationDescriptor.coordinate
                     )
                     #expect (solunarStatus.galacticCenterState == .set)
@@ -321,7 +321,7 @@ struct SolunarTests {
         @Test
         func full() {
             let date = "2026-04-02T00:11:00Z".toDate()!
-            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            let solunarStatus = Solunar.status(at: date, coordinates: Constant.puyallup)
             #expect(.full == LunarPhase.current(at: date, on: date.utcDay))
             #expect(100 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
@@ -329,7 +329,7 @@ struct SolunarTests {
         @Test
         func new() {
             let date = "2026-03-19T01:23:00Z".toDate()!
-            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            let solunarStatus = Solunar.status(at: date, coordinates: Constant.puyallup)
             #expect(.new == LunarPhase.current(at: date, on: date.utcDay))
             #expect(0 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
@@ -337,7 +337,7 @@ struct SolunarTests {
         @Test
         func firstQuarter() {
             let date = "2026-03-25T19:17:00Z".toDate()!
-            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            let solunarStatus = Solunar.status(at: date, coordinates: Constant.puyallup)
             #expect(.firstQuarter == LunarPhase.current(at: date, on: date.utcDay))
             #expect(50 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
@@ -345,7 +345,7 @@ struct SolunarTests {
         @Test
         func lastQuarter() {
             let date = "2026-03-11T09:38:00Z".toDate()!
-            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            let solunarStatus = Solunar.status(at: date, coordinates: Constant.puyallup)
             #expect(.lastQuarter == LunarPhase.current(at: date, on: date.utcDay))
             #expect(50 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
@@ -353,7 +353,7 @@ struct SolunarTests {
         @Test
         func waxingGibbous() {
             let date = "2026-02-27T21:10:00Z".toDate()!
-            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            let solunarStatus = Solunar.status(at: date, coordinates: Constant.puyallup)
             #expect(.waxingGibbous == LunarPhase.current(at: date, on: date.utcDay))
             #expect(85 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
@@ -361,7 +361,7 @@ struct SolunarTests {
         @Test
         func waningGibbous() {
             let date = "2026-03-04T21:10:00Z".toDate()!
-            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            let solunarStatus = Solunar.status(at: date, coordinates: Constant.puyallup)
             #expect(.waningGibbous == LunarPhase.current(at: date, on: date.utcDay))
             #expect(98 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
@@ -369,7 +369,7 @@ struct SolunarTests {
         @Test
         func waningCrescent() {
             let date = "2026-03-12T21:10:00Z".toDate()!
-            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            let solunarStatus = Solunar.status(at: date, coordinates: Constant.puyallup)
             #expect(.waningCrescent == LunarPhase.current(at: date, on: date.utcDay))
             #expect(36 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
@@ -377,7 +377,7 @@ struct SolunarTests {
         @Test
         func waxingCrescent() {
             let date = "2026-03-20T21:10:00Z".toDate()!
-            let solunarStatus = Solunar.current(date: date, coordinates: Constant.puyallup)
+            let solunarStatus = Solunar.status(at: date, coordinates: Constant.puyallup)
             #expect(.waxingCrescent == LunarPhase.current(at: date, on: date.utcDay))
             #expect(4 == (solunarStatus.moonIllumination * 100.0).rounded())
         }
@@ -386,7 +386,7 @@ struct SolunarTests {
         func monthFullOfPhases() {
             let date = "2026-04-16T00:00:00Z".toDate()!
             let interval = DateInterval(start: date, end: date.add(days: 30))
-            let phases = Solunar.getEvents(interval: interval, coordinates: Constant.puyallup, events: SolunarEventKind.moonPhaseEvents)
+            let phases = Solunar.events(of: SolunarEventKind.moonPhaseEvents, in: interval, coordinates: Constant.puyallup)
 
             #expect(4 == phases.count)
             phases[0].verifySolunarEvent("2026-04-17T11:53:00Z", SolunarEventKind.newMoon)
@@ -407,7 +407,7 @@ struct SolunarTests {
         func azimuths() throws {
             for testLocation in testData {
                 let interval = DateInterval(start: testLocation.start, end: testLocation.end)
-                let events = Solunar.getEvents(interval: interval, coordinates: testLocation.locationDescriptor.coordinate, events: SolunarEventKind.allCases)
+                let events = Solunar.events(of: SolunarEventKind.allCases, in: interval, coordinates: testLocation.locationDescriptor.coordinate)
                 #expect (events.count == testLocation.events.count)
                 for event in events {
                     let testEvent = try #require (testLocation.events.first { $0.kind == event.kind && $0.date == event.date })
@@ -426,11 +426,10 @@ struct SolunarTests {
                 start: "2026-03-10T07:00:00Z".toDate()!,
                 end: "2026-03-13T07:00:00Z".toDate()!
             )
-            let events = Solunar.getEvents(
-                interval: interval,
-                coordinates: Constant.puyallup,
-                events: [.sunrise]
-            )
+            let events = Solunar.events(
+                of: [.sunrise],
+             in: interval,
+             coordinates: Constant.puyallup)
 
             try #require(events.count == 3)
             #expect(events[0].kind == .sunrise)
@@ -447,11 +446,10 @@ struct SolunarTests {
                 start: "2026-03-10T07:00:00Z".toDate()!,
                 end: "2026-03-13T07:00:00Z".toDate()!
             )
-            let events = Solunar.getEvents(
-                interval: interval,
-                coordinates: Constant.puyallup,
-                events: [.sunset]
-            )
+            let events = Solunar.events(
+                of: [.sunset],
+             in: interval,
+             coordinates: Constant.puyallup)
 
             try #require(events.count == 3)
             #expect(events[0].kind == .sunset)
@@ -468,11 +466,10 @@ struct SolunarTests {
                 start: "2026-03-10T07:00:00Z".toDate()!,
                 end: "2026-03-13T07:00:00Z".toDate()!
             )
-            let events = Solunar.getEvents(
-                interval: interval,
-                coordinates: Constant.puyallup,
-                events: [.sunrise, .sunset]
-            )
+            let events = Solunar.events(
+                of: [.sunrise, .sunset],
+             in: interval,
+             coordinates: Constant.puyallup)
 
             try #require(events.count == 6)
             #expect(events[0].kind == .sunrise)
@@ -506,11 +503,10 @@ struct SolunarTests {
                 start: "2026-07-29T07:00:00Z".toDate()!,
                 end: "2026-07-30T07:00:00Z".toDate()!
             )
-            let events = Solunar.getEvents(
-                interval: interval,
-                coordinates: Constant.puyallup,
-                events: [.solarNoon]
-            )
+            let events = Solunar.events(
+                of: [.solarNoon],
+             in: interval,
+             coordinates: Constant.puyallup)
 
             try #require(events.count == 1)
             #expect(events[0].kind == .solarNoon)
@@ -528,7 +524,7 @@ struct SolunarTests {
             eventKinds.append(contentsOf: SolunarEventKind.lunarEvents)
             eventKinds.append(contentsOf: SolunarEventKind.galacticEvents)
 
-            let solunarEvents = Solunar.getEvents(interval: interval, coordinates: coordinates, events: eventKinds)
+            let solunarEvents = Solunar.events(of: eventKinds, in: interval, coordinates: coordinates)
 
             try #require(solunarEvents.count == 29)
 
@@ -572,7 +568,7 @@ struct SolunarTests {
         func noSunrise() {
             let start = "2025-12-14T04:00:00Z".toDate()!
             let end = start.add(days: 1)
-            let events = Solunar.getEvents(interval: DateInterval(start: start, end: end), coordinates: Constant.longyearbyen, events: [.sunrise])
+            let events = Solunar.events(of: [.sunrise], in: DateInterval(start: start, end: end), coordinates: Constant.longyearbyen)
 
             #expect(events.isEmpty)
         }
@@ -581,7 +577,7 @@ struct SolunarTests {
         func noSunset() throws {
             let start = "2025-04-19T04:00:00Z".toDate()!
             let end = start.add(days: 1)
-            let events = Solunar.getEvents(interval: DateInterval(start: start, end: end), coordinates: Constant.longyearbyen, events: [.sunset])
+            let events = Solunar.events(of: [.sunset], in: DateInterval(start: start, end: end), coordinates: Constant.longyearbyen)
 
             #expect(events.isEmpty)
         }
@@ -623,11 +619,11 @@ struct SolunarTests {
         @Test
         func continuousNightNextSunrise() throws {
             let date = "2025-12-25T00:00:00Z".toDate()!
-            let events = Solunar.getEvents(interval: DateInterval(start: date, end: date.add(days: 1)), coordinates: Constant.longyearbyen, events: SolunarEventKind.solarEvents)
+            let events = Solunar.events(of: SolunarEventKind.solarEvents, in: DateInterval(start: date, end: date.add(days: 1)), coordinates: Constant.longyearbyen)
 
             try #require(events.count(.sunrise) == 0)
             try #require(events.count(.sunset) == 0)
-            let current = Solunar.current(date: date, coordinates: Constant.longyearbyen)
+            let current = Solunar.status(at: date, coordinates: Constant.longyearbyen)
             try #require(current.sunAltitudeInDegrees < SolunarEventKind.sunrise.definingAltitude!)
 
             let nextSunrise = try #require(Solunar.nextEvent(of: [.sunrise], from: date, coordinates: Constant.longyearbyen))
@@ -638,11 +634,11 @@ struct SolunarTests {
         @Test
         func continuousDayNextSunset() throws {
             let date = "2026-05-25T00:00:00Z".toDate()!
-            let events = Solunar.getEvents(interval: DateInterval(start: date, end: date.add(days: 1)), coordinates: Constant.longyearbyen, events: SolunarEventKind.solarEvents)
+            let events = Solunar.events(of: SolunarEventKind.solarEvents, in: DateInterval(start: date, end: date.add(days: 1)), coordinates: Constant.longyearbyen)
 
             try #require(events.count(.sunrise) == 0)
             try #require(events.count(.sunset) == 0)
-            let current = Solunar.current(date: date, coordinates: Constant.longyearbyen)
+            let current = Solunar.status(at: date, coordinates: Constant.longyearbyen)
             try #require(current.sunAltitudeInDegrees > SolunarEventKind.sunrise.definingAltitude!)
 
             let nextSunset = try #require(Solunar.nextEvent(of: [.sunset], from: date, coordinates: Constant.longyearbyen))
@@ -674,7 +670,7 @@ struct SolunarTests {
                     var dates: Set<Date> = []
                     for day in 0..<1095 {
                         let window = DateInterval(start: city.start.addingTimeInterval(Double(day) * 86400), duration: 86400)
-                        let events = Solunar.getEvents(interval: window, coordinates: city.locationDescriptor.coordinate, events: [kind])
+                        let events = Solunar.events(of: [kind], in: window, coordinates: city.locationDescriptor.coordinate)
                         for event in events {
                             dates.insert(event.date)
                         }
@@ -730,12 +726,12 @@ struct SolunarTests {
                 for kind in SolunarEventKind.allCases {
                     var short: Set<Date> = []
                     for window in days(city) {
-                        for event in Solunar.getEvents(interval: window, coordinates: coordinate, events: [kind]) {
+                        for event in Solunar.events(of: [kind], in: window, coordinates: coordinate) {
                             short.insert(event.date)
                         }
                     }
                     var long: Set<Date> = []
-                    for event in Solunar.getEvents(interval: year(city), coordinates: coordinate, events: [kind]) {
+                    for event in Solunar.events(of: [kind], in: year(city), coordinates: coordinate) {
                         long.insert(event.date)
                     }
 
@@ -751,12 +747,14 @@ struct SolunarTests {
                 let coordinate = city.locationDescriptor.coordinate
                 let name = city.locationDescriptor.name
                 for kind in SolunarEventKind.allCases {
-                    for event in Solunar.getEvents(interval: year(city), coordinates: coordinate, events: [kind]) {
+                    for event in Solunar.events(of: [kind], in: year(city), coordinates: coordinate) {
                         let seam = event.date
-                        let before = Solunar.getEvents(interval: DateInterval(start: seam.addingTimeInterval(-86400), end: seam),
-                                                       coordinates: coordinate, events: [kind])
-                        let after = Solunar.getEvents(interval: DateInterval(start: seam, end: seam.addingTimeInterval(86400)),
-                                                      coordinates: coordinate, events: [kind])
+                        let before = Solunar.events(of: [kind],
+                                                    in: DateInterval(start: seam.addingTimeInterval(-86400), end: seam),
+                                                    coordinates: coordinate)
+                        let after = Solunar.events(of: [kind],
+                                                   in: DateInterval(start: seam, end: seam.addingTimeInterval(86400)),
+                                                   coordinates: coordinate)
 
                         let fromBefore = before.count(where: { $0.date == seam })
                         let fromAfter = after.count(where: { $0.date == seam })
@@ -774,7 +772,7 @@ struct SolunarTests {
                 let name = city.locationDescriptor.name
                 for kind in SolunarEventKind.allCases {
                     for window in days(city) {
-                        for event in Solunar.getEvents(interval: window, coordinates: coordinate, events: [kind]) {
+                        for event in Solunar.events(of: [kind], in: window, coordinates: coordinate) {
                             #expect(event.date >= window.start && event.date < window.end,
                                     "\(kind) at \(event.date) at \(name) is outside \(window.start) ..< \(window.end)")
                         }
@@ -792,7 +790,7 @@ struct SolunarTests {
                 let name = city.locationDescriptor.name
                 for kind in kinds {
                     var errors: [Double] = []
-                    for event in Solunar.getEvents(interval: year(city), coordinates: coordinate, events: [kind]) {
+                    for event in Solunar.events(of: [kind], in: year(city), coordinates: coordinate) {
                         guard let truth = Self.trueTime(of: event, coordinates: coordinate) else {
                             Issue.record("\(kind) at \(event.date) at \(name): no crossing within two minutes")
                             continue
@@ -818,7 +816,7 @@ struct SolunarTests {
             let isMoon = [SolunarEventKind.moonrise, .moonset, .moonTransit].contains(event.kind)
 
             func value(_ date: Date) -> Double {
-                let current = Solunar.current(date: date, coordinates: coordinates)
+                let current = Solunar.status(at: date, coordinates: coordinates)
                 let bodyAltitude = isMoon ? current.moonAltitudeInDegrees : current.sunAltitudeInDegrees
                 let bodyAzimuth = isMoon ? current.moonAzimuthAngleInDegrees : current.sunAzimuthAngleInDegrees
                 if let altitude = event.kind.definingAltitude {

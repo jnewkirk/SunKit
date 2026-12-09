@@ -81,8 +81,9 @@ struct LunarPhaseTests {
                 principalDays += 1
             }
         }
-        let events = Solunar.getEvents(interval: DateInterval(start: start, duration: 365 * day),
-                                       coordinates: Constant.bend, events: SolunarEventKind.moonPhaseEvents)
+        let events = Solunar.events(of: SolunarEventKind.moonPhaseEvents,
+                                    in: DateInterval(start: start, duration: 365 * day),
+                                    coordinates: Constant.bend)
 
         #expect(principalDays == events.count)
     }

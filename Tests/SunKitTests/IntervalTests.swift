@@ -12,7 +12,7 @@ struct IntervalTests {
 
     func dates(_ kind: SolunarEventKind, in interval: DateInterval, coordinates: CLLocationCoordinate2D) -> [Date] {
         var dates: [Date] = []
-        for event in Solunar.getEvents(interval: interval, coordinates: coordinates, events: [kind]) {
+        for event in Solunar.events(of: [kind], in: interval, coordinates: coordinates) {
             dates.append(event.date)
         }
         return dates

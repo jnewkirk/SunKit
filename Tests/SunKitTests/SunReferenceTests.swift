@@ -10,7 +10,7 @@ struct SunReferenceTests {
     func difference(for entry: SunReference) -> TimeInterval? {
         let window = DateInterval(start: entry.date.addingTimeInterval(-600), duration: 1200)
         var closest: TimeInterval?
-        for event in Solunar.getEvents(interval: window, coordinates: entry.coordinate, events: [entry.kind]) {
+        for event in Solunar.events(of: [entry.kind], in: window, coordinates: entry.coordinate) {
             let difference = event.date.timeIntervalSince(entry.date)
             if let current = closest, abs(current) <= abs(difference) {
                 continue
@@ -68,7 +68,7 @@ struct SunReferenceTests {
             guard days.insert(key).inserted else { continue }
 
             let interior = DateInterval(start: start.addingTimeInterval(120), end: start.addingTimeInterval(86400 - 120))
-            for event in Solunar.getEvents(interval: interior, coordinates: entry.coordinate, events: SolunarEventKind.solarEvents) {
+            for event in Solunar.events(of: SolunarEventKind.solarEvents, in: interior, coordinates: entry.coordinate) {
                 let matched = reference.contains(where: {
                     $0.place == entry.place && $0.kind == event.kind && abs($0.date.timeIntervalSince(event.date)) <= tolerance
                 })

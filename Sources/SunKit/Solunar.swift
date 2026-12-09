@@ -3,7 +3,7 @@ import CoreLocation
 import SwiftAA
 
 public struct Solunar {
-    public static func current(date: Date, coordinates: CLLocationCoordinate2D) -> SolunarStatus {
+    public static func status(at date: Date, coordinates: CLLocationCoordinate2D) -> SolunarStatus {
         let geoCoordinates = GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude))
         let julianDay = JulianDay(date)
 
@@ -24,14 +24,14 @@ public struct Solunar {
         )
     }
 
-    public static func getEvents(interval: DateInterval,
-                                 coordinates: CLLocationCoordinate2D,
-                                 events: [SolunarEventKind]) -> [SolunarEvent] {
+    public static func events(of kinds: [SolunarEventKind],
+                              in interval: DateInterval,
+                              coordinates: CLLocationCoordinate2D) -> [SolunarEvent] {
         let geoCoordinates = GeographicCoordinates(CLLocation(latitude: coordinates.latitude, longitude: coordinates.longitude))
 
         var results: [SolunarEvent] = []
-        for event in events {
-            getEvents(interval: interval, coordinates: geoCoordinates, event: event, results: &results)
+        for kind in kinds {
+            appendEvents(of: kind, in: interval, coordinates: geoCoordinates, to: &results)
         }
         return results.sorted(by: {
             if $0.date == $1.date {
@@ -41,14 +41,14 @@ public struct Solunar {
         })
     }
 
-    static func getEvents(interval: DateInterval,
-                          coordinates: GeographicCoordinates,
-                          event: SolunarEventKind,
-                          results: inout [SolunarEvent]) {
-        guard let calculator = event.calculator() else { return }
+    static func appendEvents(of kind: SolunarEventKind,
+                             in interval: DateInterval,
+                             coordinates: GeographicCoordinates,
+                             to results: inout [SolunarEvent]) {
+        guard let calculator = kind.calculator() else { return }
 
         for date in calculator.calculate(interval: interval, coordinates: coordinates) {
-            results.append(SolunarEvent(date: date, kind: event, coordinates: coordinates))
+            results.append(SolunarEvent(date: date, kind: kind, coordinates: coordinates))
         }
     }
 
@@ -63,7 +63,7 @@ public struct Solunar {
 
         while start < limit {
             let end = min(start.addingTimeInterval(length), limit)
-            let events = getEvents(interval: DateInterval(start: start, end: end), coordinates: coordinates, events: kinds)
+            let events = events(of: kinds, in: DateInterval(start: start, end: end), coordinates: coordinates)
             if let event = events.first {
                 return event
             }
@@ -125,7 +125,7 @@ public struct Solunar {
         }
 
         var results: [DateInterval] = []
-        for event in getEvents(interval: interval, coordinates: coordinates, events: kinds) {
+        for event in events(of: kinds, in: interval, coordinates: coordinates) {
             if event.kind == opening {
                 pendingOpen = event.date
             } else if let start = pendingOpen {
@@ -153,7 +153,7 @@ public struct Solunar {
 
         while end > limit {
             let start = max(end.addingTimeInterval(-length), limit)
-            let events = getEvents(interval: DateInterval(start: start, end: end), coordinates: coordinates, events: kinds)
+            let events = events(of: kinds, in: DateInterval(start: start, end: end), coordinates: coordinates)
             if let event = events.last {
                 return event
             }

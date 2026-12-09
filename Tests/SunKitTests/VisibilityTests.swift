@@ -39,7 +39,7 @@ struct VisibilityTests {
         var found = 0
         for day in 0..<30 {
             let interval = DateInterval(start: spring.start.addingTimeInterval(Double(day) * 86400), duration: 86400)
-            let events = Solunar.getEvents(interval: interval, coordinates: Constant.bend, events: [.moonrise, .moonset])
+            let events = Solunar.events(of: [.moonrise, .moonset], in: interval, coordinates: Constant.bend)
             guard events.count == 1 else { continue }
             found += 1
 
@@ -58,7 +58,7 @@ struct VisibilityTests {
             for day in 0..<365 {
                 let interval = DateInterval(start: midwinter.start.addingTimeInterval(Double(day) * 86400), duration: 86400)
                 let visibility = Solunar.visibility(of: body, on: interval, coordinates: Constant.longyearbyen)
-                let hasEvents = !Solunar.getEvents(interval: interval, coordinates: Constant.longyearbyen, events: events).isEmpty
+                let hasEvents = !Solunar.events(of: events, in: interval, coordinates: Constant.longyearbyen).isEmpty
                 seen.insert(visibility)
 
                 #expect((visibility == .crossesHorizon) == hasEvents, "\(body) on \(interval.start)")

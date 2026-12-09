@@ -11,7 +11,7 @@ struct PositionTests {
     func sunMatchesCurrent() {
         for coordinate in coordinates {
             let position = Solunar.position(of: .sun, at: date, coordinates: coordinate)
-            let current = Solunar.current(date: date, coordinates: coordinate)
+            let current = Solunar.status(at: date, coordinates: coordinate)
 
             #expect(position.azimuthAngleInDegrees == current.sunAzimuthAngleInDegrees)
             #expect(position.altitudeInDegrees == current.sunAltitudeInDegrees)
@@ -22,7 +22,7 @@ struct PositionTests {
     func moonMatchesCurrent() {
         for coordinate in coordinates {
             let position = Solunar.position(of: .moon, at: date, coordinates: coordinate)
-            let current = Solunar.current(date: date, coordinates: coordinate)
+            let current = Solunar.status(at: date, coordinates: coordinate)
 
             #expect(position.azimuthAngleInDegrees == current.moonAzimuthAngleInDegrees)
             #expect(position.altitudeInDegrees == current.moonAltitudeInDegrees)
@@ -32,8 +32,7 @@ struct PositionTests {
     @Test
     func galacticCenterMatchesItsEvents() throws {
         let day = DateInterval(start: date, duration: 86400)
-        let events = Solunar.getEvents(interval: day, coordinates: Constant.bend,
-                                       events: [.galacticCenterRise, .galacticCenterTransit, .galacticCenterSet])
+        let events = Solunar.events(of: [.galacticCenterRise, .galacticCenterTransit, .galacticCenterSet], in: day, coordinates: Constant.bend)
 
         #expect(events.count == 3)
         for event in events {
@@ -47,7 +46,7 @@ struct PositionTests {
     @Test
     func galacticCenterTransitsDueSouthFromBend() throws {
         let day = DateInterval(start: date, duration: 86400)
-        let apex = try #require(Solunar.getEvents(interval: day, coordinates: Constant.bend, events: [.galacticCenterTransit]).first)
+        let apex = try #require(Solunar.events(of: [.galacticCenterTransit], in: day, coordinates: Constant.bend).first)
 
         let position = Solunar.position(of: .galacticCenter, at: apex.date, coordinates: Constant.bend)
 
@@ -60,7 +59,7 @@ struct PositionTests {
         for hour in 0..<24 {
             let moment = date.addingTimeInterval(Double(hour) * 3600)
             let position = Solunar.position(of: .galacticCenter, at: moment, coordinates: Constant.bend)
-            let current = Solunar.current(date: moment, coordinates: Constant.bend)
+            let current = Solunar.status(at: moment, coordinates: Constant.bend)
 
             #expect((position.altitudeInDegrees > LunarCalculator.galacticCenterDefiningAltitude) == (current.galacticCenterState == .risen))
         }

@@ -34,9 +34,9 @@ struct MoonAltitudeTests {
 
     @Test
     func currentAndEventsUseTheSameAltitude() throws {
-        let transit = try #require(Solunar.getEvents(interval: month, coordinates: Constant.bend, events: [.moonTransit]).first)
+        let transit = try #require(Solunar.events(of: [.moonTransit], in: month, coordinates: Constant.bend).first)
         let position = Solunar.position(of: .moon, at: transit.date, coordinates: Constant.bend)
-        let current = Solunar.current(date: transit.date, coordinates: Constant.bend)
+        let current = Solunar.status(at: transit.date, coordinates: Constant.bend)
 
         #expect(transit.altitudeInDegrees == position.altitudeInDegrees)
         #expect(current.moonAltitudeInDegrees == position.altitudeInDegrees)
@@ -53,7 +53,7 @@ struct MoonAltitudeTests {
     @Test
     func moonIsAtItsDefiningAltitudeWhenItRisesAndSets() throws {
         let altitude = try #require(SolunarEventKind.moonrise.definingAltitude)
-        let events = Solunar.getEvents(interval: month, coordinates: Constant.bend, events: [.moonrise, .moonset])
+        let events = Solunar.events(of: [.moonrise, .moonset], in: month, coordinates: Constant.bend)
 
         #expect(events.count > 50)
         for event in events {
@@ -64,9 +64,9 @@ struct MoonAltitudeTests {
     @Test
     func stateChangesAtMoonriseAndMoonset() {
         for coordinates in [Constant.bend, Constant.cupertino, Constant.anchorage] {
-            for event in Solunar.getEvents(interval: month, coordinates: coordinates, events: [.moonrise, .moonset]) {
-                let before = Solunar.current(date: event.date.addingTimeInterval(-60), coordinates: coordinates).moonState
-                let after = Solunar.current(date: event.date.addingTimeInterval(60), coordinates: coordinates).moonState
+            for event in Solunar.events(of: [.moonrise, .moonset], in: month, coordinates: coordinates) {
+                let before = Solunar.status(at: event.date.addingTimeInterval(-60), coordinates: coordinates).moonState
+                let after = Solunar.status(at: event.date.addingTimeInterval(60), coordinates: coordinates).moonState
 
                 #expect(before == (event.kind == .moonrise ? .set : .risen), "\(event.kind) at \(event.date)")
                 #expect(after == (event.kind == .moonrise ? .risen : .set), "\(event.kind) at \(event.date)")

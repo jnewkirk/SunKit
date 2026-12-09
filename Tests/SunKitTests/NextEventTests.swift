@@ -10,8 +10,9 @@ struct NextEventTests {
     @Test
     func returnsTheFirstOfSeveralKinds() throws {
         let kinds: [SolunarEventKind] = [.sunrise, .sunset]
-        let expected = try #require(Solunar.getEvents(interval: DateInterval(start: spring, duration: 2 * 86400),
-                                                      coordinates: Constant.bend, events: kinds).first)
+        let expected = try #require(Solunar.events(of: kinds,
+                                                   in: DateInterval(start: spring, duration: 2 * 86400),
+                                                   coordinates: Constant.bend).first)
 
         let event = Solunar.nextEvent(of: kinds, from: spring, coordinates: Constant.bend)
 
@@ -38,8 +39,9 @@ struct NextEventTests {
     func findsAMoonriseAcrossADayWithoutOne() throws {
         for day in 0..<30 {
             let start = spring.addingTimeInterval(Double(day) * 86400)
-            let expected = try #require(Solunar.getEvents(interval: DateInterval(start: start, duration: 3 * 86400),
-                                                          coordinates: Constant.bend, events: [.moonrise]).first)
+            let expected = try #require(Solunar.events(of: [.moonrise],
+                                                       in: DateInterval(start: start, duration: 3 * 86400),
+                                                       coordinates: Constant.bend).first)
 
             #expect(Solunar.nextEvent(of: [.moonrise], from: start, coordinates: Constant.bend) == expected)
         }
