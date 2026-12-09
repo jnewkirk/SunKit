@@ -21,7 +21,7 @@ let package = Package(
         .testTarget(
             name: "SunKitTests",
             dependencies: ["SunKit", "SwiftAA"],
-            resources: [.copy("TestData/testSolunarData.json"), .copy("TestData/locationDescriptors.json")]
+            resources: [.copy("TestData/testSolunarData.json"), .copy("TestData/locationDescriptors.json"), .copy("TestData/sunReference.json")]
         ),
     ]
 )

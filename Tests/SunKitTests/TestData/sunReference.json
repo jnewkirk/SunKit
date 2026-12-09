@@ -1,0 +1,1584 @@
+[
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 800,
+    "date": "2026-03-20T01:38:31Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 900,
+    "date": "2026-03-20T02:16:39Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 901,
+    "date": "2026-03-20T02:16:39Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1000,
+    "date": "2026-03-20T02:34:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1001,
+    "date": "2026-03-20T02:34:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1100,
+    "date": "2026-03-20T02:45:29Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1101,
+    "date": "2026-03-20T02:45:29Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1102,
+    "date": "2026-03-20T02:45:29Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1200,
+    "date": "2026-03-20T03:19:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1201,
+    "date": "2026-03-20T03:19:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1300,
+    "date": "2026-03-20T03:53:53Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 100,
+    "date": "2026-03-20T12:30:59Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 200,
+    "date": "2026-03-20T13:05:32Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 201,
+    "date": "2026-03-20T13:05:32Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 300,
+    "date": "2026-03-20T13:39:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 301,
+    "date": "2026-03-20T13:39:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 302,
+    "date": "2026-03-20T13:39:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 400,
+    "date": "2026-03-20T13:50:28Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 401,
+    "date": "2026-03-20T13:50:28Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 500,
+    "date": "2026-03-20T14:08:05Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 501,
+    "date": "2026-03-20T14:08:05Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 600,
+    "date": "2026-03-20T14:46:08Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 700,
+    "date": "2026-03-20T20:12:36Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 800,
+    "date": "2026-06-21T03:07:30Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 900,
+    "date": "2026-06-21T03:51:48Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 901,
+    "date": "2026-06-21T03:51:48Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1000,
+    "date": "2026-06-21T04:13:45Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1001,
+    "date": "2026-06-21T04:13:45Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1100,
+    "date": "2026-06-21T04:28:15Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1101,
+    "date": "2026-06-21T04:28:15Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1102,
+    "date": "2026-06-21T04:28:15Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1200,
+    "date": "2026-06-21T05:16:10Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1201,
+    "date": "2026-06-21T05:16:10Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1300,
+    "date": "2026-06-21T06:17:35Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 100,
+    "date": "2026-06-21T09:56:30Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 200,
+    "date": "2026-06-21T10:57:55Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 201,
+    "date": "2026-06-21T10:57:55Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 300,
+    "date": "2026-06-21T11:45:51Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 301,
+    "date": "2026-06-21T11:45:51Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 302,
+    "date": "2026-06-21T11:45:51Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 400,
+    "date": "2026-06-21T12:00:21Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 401,
+    "date": "2026-06-21T12:00:21Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 500,
+    "date": "2026-06-21T12:22:17Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 501,
+    "date": "2026-06-21T12:22:17Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 600,
+    "date": "2026-06-21T13:06:36Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 700,
+    "date": "2026-06-21T20:07:09Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 800,
+    "date": "2026-09-22T01:26:07Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 900,
+    "date": "2026-09-22T02:04:08Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 901,
+    "date": "2026-09-22T02:04:08Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1000,
+    "date": "2026-09-22T02:21:46Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1001,
+    "date": "2026-09-22T02:21:46Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1100,
+    "date": "2026-09-22T02:32:56Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1101,
+    "date": "2026-09-22T02:32:56Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1102,
+    "date": "2026-09-22T02:32:56Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1200,
+    "date": "2026-09-22T03:06:45Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1201,
+    "date": "2026-09-22T03:06:45Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1300,
+    "date": "2026-09-22T03:41:23Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 100,
+    "date": "2026-09-22T12:15:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 200,
+    "date": "2026-09-22T12:49:59Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 201,
+    "date": "2026-09-22T12:49:59Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 300,
+    "date": "2026-09-22T13:23:51Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 301,
+    "date": "2026-09-22T13:23:51Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 302,
+    "date": "2026-09-22T13:23:51Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 400,
+    "date": "2026-09-22T13:35:02Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 401,
+    "date": "2026-09-22T13:35:02Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 500,
+    "date": "2026-09-22T13:52:42Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 501,
+    "date": "2026-09-22T13:52:42Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 600,
+    "date": "2026-09-22T14:30:49Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 700,
+    "date": "2026-09-22T19:57:52Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 900,
+    "date": "2026-12-21T00:29:25Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 901,
+    "date": "2026-12-21T00:29:25Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1000,
+    "date": "2026-12-21T00:49:58Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1001,
+    "date": "2026-12-21T00:49:58Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1100,
+    "date": "2026-12-21T01:02:35Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1101,
+    "date": "2026-12-21T01:02:35Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1102,
+    "date": "2026-12-21T01:02:35Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1200,
+    "date": "2026-12-21T01:39:12Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1201,
+    "date": "2026-12-21T01:39:12Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 1300,
+    "date": "2026-12-21T02:14:24Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 100,
+    "date": "2026-12-21T13:52:06Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 200,
+    "date": "2026-12-21T14:27:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 201,
+    "date": "2026-12-21T14:27:18Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 300,
+    "date": "2026-12-21T15:03:55Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 301,
+    "date": "2026-12-21T15:03:55Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 302,
+    "date": "2026-12-21T15:03:55Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 400,
+    "date": "2026-12-21T15:16:32Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 401,
+    "date": "2026-12-21T15:16:32Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 500,
+    "date": "2026-12-21T15:37:05Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 501,
+    "date": "2026-12-21T15:37:05Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 600,
+    "date": "2026-12-21T16:24:41Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 700,
+    "date": "2026-12-21T20:03:30Z"
+  },
+  {
+    "place": "Bend",
+    "latitude": 44.0582,
+    "longitude": -121.3153,
+    "kind": 800,
+    "date": "2026-12-21T23:42:18Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 300,
+    "date": "2026-03-20T03:06:09Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 301,
+    "date": "2026-03-20T03:06:09Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 302,
+    "date": "2026-03-20T03:06:09Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 400,
+    "date": "2026-03-20T03:48:49Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 401,
+    "date": "2026-03-20T03:48:49Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 500,
+    "date": "2026-03-20T04:51:51Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 501,
+    "date": "2026-03-20T04:51:51Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 600,
+    "date": "2026-03-20T07:11:01Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 700,
+    "date": "2026-03-20T11:04:55Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 800,
+    "date": "2026-03-20T15:01:44Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 900,
+    "date": "2026-03-20T17:21:58Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 901,
+    "date": "2026-03-20T17:21:58Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1000,
+    "date": "2026-03-20T18:25:56Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1001,
+    "date": "2026-03-20T18:25:56Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1100,
+    "date": "2026-03-20T19:09:35Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1101,
+    "date": "2026-03-20T19:09:35Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1102,
+    "date": "2026-03-20T19:09:35Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 700,
+    "date": "2026-06-21T10:59:17Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 300,
+    "date": "2026-09-22T02:39:22Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 301,
+    "date": "2026-09-22T02:39:22Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 302,
+    "date": "2026-09-22T02:39:22Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 400,
+    "date": "2026-09-22T03:23:35Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 401,
+    "date": "2026-09-22T03:23:35Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 500,
+    "date": "2026-09-22T04:27:54Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 501,
+    "date": "2026-09-22T04:27:54Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 600,
+    "date": "2026-09-22T06:47:19Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 700,
+    "date": "2026-09-22T10:50:13Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 800,
+    "date": "2026-09-22T14:50:15Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 900,
+    "date": "2026-09-22T17:08:35Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 901,
+    "date": "2026-09-22T17:08:35Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1000,
+    "date": "2026-09-22T18:11:56Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1001,
+    "date": "2026-09-22T18:11:56Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1100,
+    "date": "2026-09-22T18:55:07Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1101,
+    "date": "2026-09-22T18:55:07Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1102,
+    "date": "2026-09-22T18:55:07Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 100,
+    "date": "2026-12-21T06:37:04Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 200,
+    "date": "2026-12-21T09:58:12Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 201,
+    "date": "2026-12-21T09:58:12Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 700,
+    "date": "2026-12-21T10:55:31Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1200,
+    "date": "2026-12-21T11:52:49Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1201,
+    "date": "2026-12-21T11:52:49Z"
+  },
+  {
+    "place": "Longyearbyen",
+    "latitude": 78.22,
+    "longitude": 15.63,
+    "kind": 1300,
+    "date": "2026-12-21T15:13:57Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 700,
+    "date": "2026-03-20T02:02:43Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 800,
+    "date": "2026-03-20T07:34:02Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 900,
+    "date": "2026-03-20T08:06:56Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 901,
+    "date": "2026-03-20T08:06:56Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1000,
+    "date": "2026-03-20T08:22:11Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1001,
+    "date": "2026-03-20T08:22:11Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1100,
+    "date": "2026-03-20T08:31:50Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1101,
+    "date": "2026-03-20T08:31:50Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1102,
+    "date": "2026-03-20T08:31:50Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1200,
+    "date": "2026-03-20T09:00:53Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1201,
+    "date": "2026-03-20T09:00:53Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1300,
+    "date": "2026-03-20T09:30:16Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 100,
+    "date": "2026-03-20T18:35:19Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 200,
+    "date": "2026-03-20T19:04:43Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 201,
+    "date": "2026-03-20T19:04:43Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 300,
+    "date": "2026-03-20T19:33:48Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 301,
+    "date": "2026-03-20T19:33:48Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 302,
+    "date": "2026-03-20T19:33:48Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 400,
+    "date": "2026-03-20T19:43:28Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 401,
+    "date": "2026-03-20T19:43:28Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 500,
+    "date": "2026-03-20T19:58:44Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 501,
+    "date": "2026-03-20T19:58:44Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 600,
+    "date": "2026-03-20T20:31:41Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 700,
+    "date": "2026-06-21T01:56:53Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 800,
+    "date": "2026-06-21T06:15:30Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 900,
+    "date": "2026-06-21T06:53:49Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 901,
+    "date": "2026-06-21T06:53:49Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1000,
+    "date": "2026-06-21T07:10:55Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1001,
+    "date": "2026-06-21T07:10:55Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1100,
+    "date": "2026-06-21T07:21:33Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1101,
+    "date": "2026-06-21T07:21:33Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1102,
+    "date": "2026-06-21T07:21:33Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1200,
+    "date": "2026-06-21T07:52:48Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1201,
+    "date": "2026-06-21T07:52:48Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1300,
+    "date": "2026-06-21T08:23:16Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 100,
+    "date": "2026-06-21T19:30:43Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 200,
+    "date": "2026-06-21T20:01:12Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 201,
+    "date": "2026-06-21T20:01:12Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 300,
+    "date": "2026-06-21T20:32:27Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 301,
+    "date": "2026-06-21T20:32:27Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 302,
+    "date": "2026-06-21T20:32:27Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 400,
+    "date": "2026-06-21T20:43:05Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 401,
+    "date": "2026-06-21T20:43:05Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 500,
+    "date": "2026-06-21T21:00:11Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 501,
+    "date": "2026-06-21T21:00:11Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 600,
+    "date": "2026-06-21T21:38:29Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 700,
+    "date": "2026-09-22T01:48:02Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 800,
+    "date": "2026-09-22T07:18:17Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 900,
+    "date": "2026-09-22T07:51:15Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 901,
+    "date": "2026-09-22T07:51:15Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1000,
+    "date": "2026-09-22T08:06:31Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1001,
+    "date": "2026-09-22T08:06:31Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1100,
+    "date": "2026-09-22T08:16:10Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1101,
+    "date": "2026-09-22T08:16:10Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1102,
+    "date": "2026-09-22T08:16:10Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1200,
+    "date": "2026-09-22T08:45:14Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1201,
+    "date": "2026-09-22T08:45:14Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1300,
+    "date": "2026-09-22T09:14:37Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 100,
+    "date": "2026-09-22T18:20:41Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 200,
+    "date": "2026-09-22T18:50:02Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 201,
+    "date": "2026-09-22T18:50:02Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 300,
+    "date": "2026-09-22T19:19:04Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 301,
+    "date": "2026-09-22T19:19:04Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 302,
+    "date": "2026-09-22T19:19:04Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 400,
+    "date": "2026-09-22T19:28:43Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 401,
+    "date": "2026-09-22T19:28:43Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 500,
+    "date": "2026-09-22T19:43:58Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 501,
+    "date": "2026-09-22T19:43:58Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 600,
+    "date": "2026-09-22T20:16:52Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 700,
+    "date": "2026-12-21T01:53:01Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 800,
+    "date": "2026-12-21T08:28:31Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 900,
+    "date": "2026-12-21T09:05:24Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 901,
+    "date": "2026-12-21T09:05:24Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1000,
+    "date": "2026-12-21T09:23:07Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1001,
+    "date": "2026-12-21T09:23:07Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1100,
+    "date": "2026-12-21T09:34:34Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1101,
+    "date": "2026-12-21T09:34:34Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1102,
+    "date": "2026-12-21T09:34:34Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1200,
+    "date": "2026-12-21T10:10:28Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1201,
+    "date": "2026-12-21T10:10:28Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 1300,
+    "date": "2026-12-21T10:49:48Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 100,
+    "date": "2026-12-21T16:56:44Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 200,
+    "date": "2026-12-21T17:36:04Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 201,
+    "date": "2026-12-21T17:36:04Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 300,
+    "date": "2026-12-21T18:11:58Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 301,
+    "date": "2026-12-21T18:11:58Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 302,
+    "date": "2026-12-21T18:11:58Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 400,
+    "date": "2026-12-21T18:23:25Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 401,
+    "date": "2026-12-21T18:23:25Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 500,
+    "date": "2026-12-21T18:41:08Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 501,
+    "date": "2026-12-21T18:41:08Z"
+  },
+  {
+    "place": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "kind": 600,
+    "date": "2026-12-21T19:18:01Z"
+  }
+]

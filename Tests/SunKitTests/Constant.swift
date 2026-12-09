@@ -6,6 +6,7 @@ struct Constant {
     static let testSolarDataFile = "testSolarData"
     static let testSolunarDataFile = "testSolunarData"
     static let testLunarDataFile = "testLunarData"
+    static let sunReferenceDataFile = "sunReference"
     static let testDataFolder = "TestData"
     static let regenerateTestDataVariable = "SUNKIT_REGENERATE_TEST_DATA"
 

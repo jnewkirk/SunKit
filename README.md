@@ -102,6 +102,15 @@ Other changes in 4.0:
 - `SolunarEventKind.moonrise.definingAltitude` is -0.826°, not 0.125°.
 - The raw values of `SolunarEventKind` are unchanged, so stored kinds still decode. The raw values of `LunarPhase` changed from display text to the case names, so stored phases do not.
 
+## Accuracy
+
+The tests compare SunKit with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/):
+
+- Sun events at Bend, Longyearbyen and Sydney on the equinoxes and solstices of 2026 are within 31 seconds of the JPL time, which is the rounding to the minute. 223 of 226 fall on the same minute.
+- The Moon's altitude and azimuth at Bend are within 0.05° of the JPL values.
+
+`Scripts/sun_reference.py` regenerates the Sun reference file.
+
 ## Dependencies
 
 ### SwiftAA
