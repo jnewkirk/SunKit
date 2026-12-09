@@ -1,13 +1,13 @@
 {
-  "originHash" : "a23470b971b0b2e5340c673d6758d8e0d2e670ece70d0bc1f2299f6043545fa8",
+  "originHash" : "e661d3083032eb0f61fb7a82f11b2aa4968cf678d11bec320a620bf8aaeed47f",
   "pins" : [
     {
       "identity" : "swiftaa",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/onekiloparsec/SwiftAA",
       "state" : {
-        "branch" : "e70ab8d",
-        "revision" : "e70ab8d0a9a5c949eef00071bacfe3ca5731300b"
+        "revision" : "050867bd8e9411100d3073047ce95942e2b0aa0d",
+        "version" : "3.0.1"
       }
     }
   ],
