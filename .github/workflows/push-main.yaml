@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     name: "Tests"
-    runs-on: macOS-14
+    runs-on: macos-15
     steps:
       - name: Clone source
         uses: actions/checkout@v4
